@@ -86,10 +86,12 @@ function postDates(): Plugin {
 	};
 }
 
-// Syntax highlighting for fenced code, with the theme the old Hugo site used (monokai).
+// Syntax highlighting for fenced code, with the themes of the ui-sdk site: github-light-default and
+// github-dark-default. Every token carries both colours as CSS variables (--shiki-light /
+// --shiki-dark) and layout.css picks one with light-dark().
 // Fences with no language, or one not listed here, are shown as plain text in the same box.
 const shiki = await createHighlighter({
-	themes: ['monokai'],
+	themes: ['github-dark-default', 'github-light-default'],
 	langs: [
 		'bash',
 		'css',
@@ -131,7 +133,8 @@ export default defineConfig({
 			highlight: (code, { lang }) =>
 				shiki.codeToHtml(code.replace(/\n$/, ''), {
 					lang: shikiLangs.has(lang) ? lang : 'text',
-					theme: 'monokai'
+					themes: { light: 'github-light-default', dark: 'github-dark-default' },
+					defaultColor: false
 				}),
 			plugins: [
 				callouts(),

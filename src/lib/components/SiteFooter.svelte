@@ -7,13 +7,13 @@
 	const year = new Date().getFullYear();
 </script>
 
-<footer class="site-container">
+<footer>
+	<!-- The line spans the page like the one under the header; the content sits in the centred column. -->
+	<div class="site-container" aria-hidden="true">
+		<div class="h-px bg-[color-mix(in_oklab,var(--ui-foreground)_30%,var(--canvas))]"></div>
+	</div>
 	<div
-		aria-hidden="true"
-		class="h-px bg-[color-mix(in_oklab,var(--ui-foreground)_30%,var(--canvas))]"
-	></div>
-	<div
-		class="flex items-center justify-between gap-4 py-4 text-[13px] text-(--ui-muted-foreground)"
+		class="site-content flex items-center justify-between gap-4 py-4 text-[13px] text-(--ui-muted-foreground)"
 	>
 		<p>© {year} {SITE_NAME}</p>
 		<div class="flex items-center gap-4">

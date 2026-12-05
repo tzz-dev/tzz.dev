@@ -234,7 +234,30 @@ body {
 	background: transparent;
 }
 
-/* Line numbers in code blocks, as on the old Hugo site. Shiki puts each line in .line. */
+/* Code blocks, like the ui-sdk site's: square, a 1px frame, colours that follow the page's
+   light/dark setting, about 20 lines tall before the code scrolls inside the block, and the copy
+   button is a small icon in the corner. Shiki sets --shiki-light/--shiki-dark on the <pre> and
+   each token. */
+.shiki {
+	color: light-dark(var(--shiki-light), var(--shiki-dark));
+	/* The page's own paper/ink tinted a little, not the theme's white or blue-grey. */
+	background-color: color-mix(in oklab, var(--ui-foreground) 4%, var(--canvas));
+	border: 1px solid color-mix(in oklab, var(--ui-foreground) 14%, transparent);
+	border-radius: 0;
+	padding-block: 0.875rem;
+	max-height: calc(20lh + 1.75rem);
+	overflow: auto;
+	font-size: 0.8125rem;
+	line-height: 1.7;
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in oklab, var(--ui-foreground) 25%, transparent) transparent;
+}
+
+.shiki span {
+	color: light-dark(var(--shiki-light), var(--shiki-dark));
+}
+
+/* Line numbers, as on the old Hugo site. Shiki puts each line in .line. */
 .shiki code {
 	counter-reset: line;
 }
@@ -246,6 +269,45 @@ body {
 	width: 2ch;
 	margin-right: 1.5em;
 	text-align: right;
-	color: #75715e;
+	color: light-dark(#8c959f, #6e7681);
 	user-select: none;
+}
+
+.code-block-actions {
+	inset-block-start: 0.5rem;
+	inset-inline-end: 0.75rem;
+}
+
+.code-block-copy {
+	display: grid;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: color-mix(in oklab, var(--canvas) 55%, transparent);
+	backdrop-filter: blur(8px);
+	color: color-mix(in oklab, var(--ui-foreground) 55%, transparent);
+	font-size: 0; /* the label is hidden; aria-label still names the button */
+	transition: color 0.1s;
+}
+
+.code-block-copy::before {
+	content: '';
+	width: 1rem;
+	height: 1rem;
+	background: currentColor;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='8' height='4' x='8' y='2' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2'/%3E%3C/svg%3E")
+		center / contain no-repeat;
+}
+
+.code-block-copy:hover {
+	color: var(--ui-foreground);
+}
+
+.code-block-status {
+	background: color-mix(in oklab, var(--canvas) 55%, transparent);
+	backdrop-filter: blur(8px);
+	color: var(--ui-foreground);
 }
