@@ -1,5 +1,6 @@
 @import '@ui-sdk/core/layer.css';
 @import '@fontsource-variable/noto-sans-jp';
+@import '@fontsource-variable/noto-sans-sc';
 @import 'tailwindcss';
 @import '@ui-sdk/core/web.css' layer(components);
 @plugin '@tailwindcss/forms';
@@ -155,8 +156,7 @@ header [data-slot='menu-trigger']:hover {
 
 :root:lang(zh-CN) {
 	--font-sans:
-		ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC',
-		sans-serif;
+		'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
 }
 
 :root:lang(en) {
