@@ -17,8 +17,10 @@
 	>
 		<p>© {year} {SITE_NAME}</p>
 		<div class="flex items-center gap-4">
+			<!-- The feed is a file, not a page: reload so the client router doesn't look for a route and show a 404. -->
 			<a
 				href={resolve(localizeHref('/rss.xml'))}
+				data-sveltekit-reload
 				class="transition-colors hover:text-(--ui-foreground)"
 			>
 				RSS

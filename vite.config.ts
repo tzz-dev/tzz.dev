@@ -175,6 +175,10 @@ export default defineConfig({
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 			adapter: adapter(),
 
+			// The header and footer links are computed once and kept while you move between pages,
+			// so they must be absolute (/rss.xml), not relative to the page they were rendered on (./rss.xml).
+			paths: { relative: false },
+
 			prerender: {
 				// Nothing links to the feeds, the sitemap or the other languages' home pages
 				// (the language switcher is a dropdown), so the crawler can't find them.
