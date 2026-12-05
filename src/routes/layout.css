@@ -138,14 +138,32 @@ header [data-slot='menu-trigger']:hover {
 	--accent: #e94f2e;
 	--accent-strong: #cf3e20;
 
-	/* Same stack as the shusshin-saisoku site: Japanese system gothic first, Noto Sans JP as a fallback. */
-	--ui-font-sans: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
+	/* The ui-sdk components follow the same stack as the page (Tailwind's --font-sans, set below). */
+	--ui-font-sans: var(--font-sans);
 	--ui-font-mono:
 		ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Kaku Gothic ProN', Meiryo;
 }
 
+/* Fonts per language, like VitePress: kana/kanji and hanzi come from the system's own gothic faces. */
 @theme {
-	--font-sans: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
+	--font-sans:
+		'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, 'Yu Gothic', sans-serif;
+}
+
+:root:lang(zh-CN) {
+	--font-sans:
+		ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC',
+		sans-serif;
+}
+
+:root:lang(en) {
+	--font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Strict kinsoku (no line starting with a closing mark or small kana) for CJK text. */
+:lang(ja) :is(h1, h2, h3, h4, h5, h6, li, p),
+:lang(zh) :is(h1, h2, h3, h4, h5, h6, li, p) {
+	line-break: strict;
 }
 
 body {
@@ -153,6 +171,9 @@ body {
 	/* Break lines between Japanese phrases, and space CJK against Latin text. */
 	word-break: auto-phrase;
 	text-autospace: normal;
+	text-spacing-trim: normal;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
 	font-synthesis: none;
 }
 

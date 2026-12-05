@@ -57,7 +57,7 @@
 			</header>
 
 			<div
-				class="prose max-w-3xl prose-neutral dark:prose-invert prose-blockquote:not-italic prose-em:font-semibold prose-em:not-italic prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
+				class="prose max-w-3xl prose-neutral dark:prose-invert prose-h2:mt-12 prose-h2:border-t prose-h2:border-neutral-200 prose-h2:pt-6 dark:prose-h2:border-neutral-800 prose-blockquote:not-italic prose-em:font-semibold prose-em:not-italic prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
 			>
 				<Post />
 			</div>
