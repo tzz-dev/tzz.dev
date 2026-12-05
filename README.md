@@ -1,56 +1,64 @@
-# sv
+# tzz.dev
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+個人ブログ [tzz.dev](https://tzz.dev) のソースです。日本語・中文・English の 3 言語で、日本語がデフォルトです。
 
-## Creating a project
+SvelteKit 3 (Svelte 5) · Tailwind CSS 4 · [ui-sdk](https://ui-sdk.dev) · mdsvex · Paraglide · Shiki · Vercel
 
-If you're seeing this, you've probably already done this step. Congrats!
+## 開発
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+Node.js 26 と pnpm が必要です。
 
 ```sh
-# recreate this project
-pnpm dlx sv@1.7.1 create --template minimal --types ts --add prettier eslint tailwindcss="plugins:typography,forms" enhanced-img mdsvex="plugins:anchors,code-blocks,external-links,figures,page-data,toc,callouts,citations,diagram,elements,embeds,emoji,link-check,numbering,references,steps,tabs" paraglide="languageTags:en, ja,zh+demo:yes" ai-tools="ide:claude-code,vscode+delivery:plugin+tools:mcp,svelte-code-writer,svelte-core-bestpractices,svelte-file-editor+mcpSetup:remote+agentsMd:yes+optInSkills:svelte-mcp-feedback" --install pnpm tzz.dev
+pnpm install
+pnpm dev          # 開発サーバー
+pnpm check        # 型チェック
+pnpm lint         # Prettier + ESLint
+pnpm build        # 本番ビルド (全ページをプリレンダリング)
 ```
 
-## Adding features
+## 記事の書き方
 
-Add features to your project with `sv add`:
+記事は `src/content/posts/` に Markdown で置きます。フォルダ構成がそのまま URL になります。
 
-```sh
-npx sv add
+```
+src/content/posts/tool/hugo/hugo-start.ja.md   →  /tool/hugo/hugo-start
+                                  .zh-CN.md    →  /zh/tool/hugo/hugo-start
+                                  .en.md       →  /en/tool/hugo/hugo-start
 ```
 
-For example, to add Tailwind CSS:
+ファイル名の末尾 (`.ja` / `.zh-CN` / `.en`) が言語です。翻訳がない言語では、その記事は表示されません。
 
-```sh
-npx sv add tailwindcss
+```md
+---
+title: 記事のタイトル
+description: 一覧や検索結果に出る説明 (任意)
+tags: [hugo, 日本語化]
+date: 2022-04-20 # 任意。省略すると git の最初のコミット日
+updated: 2022-05-01 # 任意。date を書いたときだけ有効
+image: /my-card.png # 任意。省略するとタイトル入りの共有画像を自動生成
+draft: true # 任意。本番ビルドでは非公開
+---
 ```
 
-## Developing
+- **日付**: `date` がなければ git の最初のコミット日、更新日は最後のコミット日になります。
+- **共有画像**: Open Graph / X カードはビルド時に記事ごとに生成されます (`/og/<slug>/image.png`)。
+- **コードブロック**: Shiki (monokai)。言語は bash / css / diff / go / html / ini / js / json / md / php / sql / svelte / toml / ts / yaml に対応。それ以外は色なしで表示されます。
+- **フォルダ名の表示名**: `src/lib/sections.ts` で定義しています。
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## 多言語
 
-```sh
-npm run dev
+- 言語は URL で決まります: `/` (ja)、`/zh`、`/en`。設定は `vite.config.ts` の Paraglide プラグインにあります。
+- UI の文言は `messages/{ja,zh-CN,en}.json` にあります。
+- 日本語は Noto Sans JP、中国語は Noto Sans SC を自前ホストしています (`src/routes/layout.css`)。
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+## 計測と広告
 
-## Building
+`src/lib/site.ts` に Google タグ マネージャー (`GTM_ID`) と AdSense (`ADSENSE_ID`) の ID があります。どちらも本番ビルドでのみ読み込まれます。`static/ads.txt` は AdSense 用です。
 
-To create a production version of your app:
+## デプロイ
 
-```sh
-npm run build
-```
+`main` ブランチへ push すると Vercel が自動でビルド・公開します。`sitemap.xml` と `rss.xml` (各言語) はビルド時に生成されるため、記事を追加したら push するだけで更新されます。`vercel.json` に `/index.xml` → `/rss.xml` のリダイレクトと共有画像のキャッシュ設定があります。
 
-You can preview the production build with `npm run preview`.
+## ライセンス
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+[MIT](LICENSE)
