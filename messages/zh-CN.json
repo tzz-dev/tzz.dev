@@ -1,0 +1,9 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"nav_home": "首页",
+	"nav_blog": "博客",
+	"nav_main": "主导航",
+	"nav_language": "语言",
+	"home_latest": "最新文章",
+	"posts_empty": "暂无文章。"
+}

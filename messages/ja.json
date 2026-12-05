@@ -1,0 +1,9 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"nav_home": "ホーム",
+	"nav_blog": "ブログ",
+	"nav_main": "メイン",
+	"nav_language": "言語",
+	"home_latest": "最新の記事",
+	"posts_empty": "記事はまだありません。"
+}

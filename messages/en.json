@@ -1,0 +1,9 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"nav_home": "Home",
+	"nav_blog": "Blog",
+	"nav_main": "Main",
+	"nav_language": "Language",
+	"home_latest": "Latest posts",
+	"posts_empty": "No posts yet."
+}

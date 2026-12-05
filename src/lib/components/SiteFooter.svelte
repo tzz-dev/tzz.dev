@@ -1,0 +1,26 @@
+<script lang="ts">
+	import type { Path } from '$app/types';
+	import { resolve } from '$app/paths';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { SITE_NAME } from '#lib/site.ts';
+
+	const year = new Date().getFullYear();
+</script>
+
+<footer class="site-container">
+	<div
+		aria-hidden="true"
+		class="h-px bg-[color-mix(in_oklab,var(--ui-foreground)_30%,var(--canvas))]"
+	></div>
+	<div
+		class="flex items-center justify-between gap-4 py-8 text-[13px] text-(--ui-muted-foreground)"
+	>
+		<p>© {year} {SITE_NAME}</p>
+		<a
+			href={resolve(localizeHref('/rss.xml') as Path)}
+			class="transition-colors hover:text-(--ui-foreground)"
+		>
+			RSS
+		</a>
+	</div>
+</footer>

@@ -1,0 +1,117 @@
+@import '@ui-sdk/core/layer.css';
+@import 'tailwindcss';
+@import '@ui-sdk/core/web.css' layer(components);
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+/* Main navigation styled like the framework tabs on the ui-sdk home page: a square box
+   with a 1px outline, small uppercase mono labels, and a solid inverted block for the
+   current page. The language menu and GitHub button next to it are outlined square buttons. */
+[data-slot='navigation-menu']:not([data-nested]) {
+	border: 1px solid var(--ui-foreground);
+	border-radius: var(--ui-radius);
+	background: var(--ui-background);
+}
+
+[data-slot='navigation-menu-list'] {
+	gap: 0;
+}
+
+[data-slot='navigation-menu-link']:not([data-slot='navigation-menu-content'] *) {
+	height: 40px;
+	padding-inline: 12px;
+	border-radius: 0;
+	background: transparent;
+	color: var(--ui-muted-foreground);
+	font-family: var(--ui-font-mono);
+	font-size: 11px;
+	font-weight: 400;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	transition: color 150ms;
+}
+
+[data-slot='navigation-menu-link']:not([data-current]):hover {
+	background: transparent;
+	color: var(--ui-foreground);
+}
+
+[data-slot='navigation-menu-link']:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
+[data-slot='navigation-menu-link'][data-current] {
+	background: var(--accent-strong);
+	color: #fff;
+}
+
+header [data-slot='menu-trigger'] {
+	height: 32px;
+	padding-inline: 12px;
+	border: 1px solid var(--ui-foreground);
+	border-radius: var(--ui-radius);
+	background: transparent;
+	color: var(--ui-foreground);
+	font-size: 14px;
+	font-weight: 400;
+	transition: background-color 150ms;
+}
+
+header [data-slot='menu-trigger']:hover {
+	background: var(--ui-muted);
+}
+
+/* Menu popup and items like the ui-sdk Menu docs example: a square outlined popup, a black
+   outline around the highlighted item, and a small filled square for the checked radio item. */
+[data-slot='menu-content'] {
+	border: 1px solid var(--ui-input);
+	border-radius: var(--ui-radius);
+}
+
+[data-slot='menu-radio-item'] {
+	min-height: 33px;
+}
+
+:is([data-slot='menu-item'], [data-slot='menu-radio-item'])[data-highlighted] {
+	background: var(--ui-muted);
+	box-shadow: inset 0 0 0 1px var(--ui-foreground);
+}
+
+[data-slot='menu-radio-item'] [data-slot='menu-item-indicator']:not(:has(svg))::before {
+	width: 6px;
+	height: 6px;
+	margin: 5px;
+	background: var(--accent);
+	mask: none;
+}
+
+/* Page container matching the ui-sdk site: full width up to 1920px, with side padding
+   that grows at the sm (40rem) and lg (64rem) breakpoints. */
+@utility site-container {
+	width: 100%;
+	max-width: 1920px;
+	margin-inline: auto;
+	padding-inline: calc(var(--spacing) * 6);
+
+	@media (width >= 40rem) {
+		padding-inline: calc(var(--spacing) * 8);
+	}
+
+	@media (width >= 64rem) {
+		padding-inline: calc(var(--spacing) * 10);
+	}
+}
+
+/* Page background (the ui-sdk site's "canvas"). Popups and controls keep --ui-background. */
+:root {
+	--canvas: light-dark(#f6f5ef, #101010);
+	/* Accent colors of the shusshin-saisoku site: --accent for lines, marks and focus rings,
+	   --accent-strong for fills that carry white text (about 4.7:1 contrast). */
+	--accent: #e94f2e;
+	--accent-strong: #cf3e20;
+}
+
+body {
+	background: var(--canvas);
+}
