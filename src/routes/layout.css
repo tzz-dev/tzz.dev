@@ -1,6 +1,4 @@
 @import '@ui-sdk/core/layer.css';
-@import '@fontsource-variable/noto-sans-jp';
-@import '@fontsource-variable/noto-sans-sc';
 @import 'tailwindcss';
 @import '@ui-sdk/core/web.css' layer(components);
 @plugin '@tailwindcss/forms';
