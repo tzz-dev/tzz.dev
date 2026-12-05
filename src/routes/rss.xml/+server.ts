@@ -5,7 +5,7 @@ import { escapeXml } from '#lib/xml.ts';
 
 export const prerender = true;
 
-// Served once per locale: /rss.xml, /ja/rss.xml and /zh/rss.xml. The locale prefix is
+// Served once per locale: /rss.xml, /zh/rss.xml and /en/rss.xml. The locale prefix is
 // stripped by the `reroute` hook, so `getLocale()` tells us which feed was requested.
 export function GET() {
 	const locale = getLocale();

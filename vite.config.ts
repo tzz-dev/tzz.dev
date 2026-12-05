@@ -110,7 +110,7 @@ export default defineConfig({
 			prerender: {
 				// Nothing links to the feeds, the sitemap or the other languages' home pages
 				// (the language switcher is a dropdown), so the crawler can't find them.
-				entries: ['*', '/ja', '/zh', '/rss.xml', '/ja/rss.xml', '/zh/rss.xml', '/sitemap.xml']
+				entries: ['*', '/zh', '/en', '/rss.xml', '/zh/rss.xml', '/en/rss.xml', '/sitemap.xml']
 			}
 		}),
 
@@ -123,9 +123,9 @@ export default defineConfig({
 				{
 					pattern: '/:path(.*)?',
 					localized: [
-						['ja', '/ja/:path(.*)?'],
 						['zh-CN', '/zh/:path(.*)?'],
-						['en', '/:path(.*)?']
+						['en', '/en/:path(.*)?'],
+						['ja', '/:path(.*)?']
 					]
 				}
 			]
