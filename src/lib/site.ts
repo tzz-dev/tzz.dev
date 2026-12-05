@@ -6,5 +6,5 @@ export const pageTitle = (title: string) => `${title} | ${SITE_NAME}`;
 export const TWITTER_URL = 'https://x.com/tzz_dev';
 /** AdSense publisher ID (same account as the old Hugo site). */
 export const ADSENSE_ID = 'ca-pub-9168205516410210';
-/** Google Analytics 4 measurement ID (same property as the old Hugo site). */
-export const GA_ID = 'G-YTV79RC16K';
+/** Google Tag Manager container. Google Analytics 4 (G-YTV79RC16K) is configured inside it. */
+export const GTM_ID = 'GTM-M4V8KQPK';

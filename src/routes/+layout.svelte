@@ -12,7 +12,7 @@
 		localizeHref,
 		locales
 	} from '#lib/paraglide/runtime.js';
-	import { ADSENSE_ID, GA_ID, SITE_NAME, SITE_URL } from '#lib/site.ts';
+	import { ADSENSE_ID, GTM_ID, SITE_NAME, SITE_URL } from '#lib/site.ts';
 	import BackToTop from '#lib/components/BackToTop.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -48,16 +48,27 @@
 		href={resolve(localizeHref('/rss.xml') as Path)}
 	/>
 	{#if import.meta.env.PROD}
-		<!-- Google Analytics, production only. GA4 records client-side navigations itself. -->
-		<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+		<!-- Google Tag Manager and AdSense, production only. -->
+		{@html `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>`}
 		<script
 			async
 			src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}"
 			crossorigin="anonymous"
 		></script>
-		{@html `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}');</script>`}
 	{/if}
 </svelte:head>
+
+{#if import.meta.env.PROD}
+	<noscript>
+		<iframe
+			title="Google Tag Manager"
+			src="https://www.googletagmanager.com/ns.html?id={GTM_ID}"
+			height="0"
+			width="0"
+			style="display:none;visibility:hidden"
+		></iframe>
+	</noscript>
+{/if}
 
 <div class="flex min-h-dvh flex-col">
 	<SiteHeader />
