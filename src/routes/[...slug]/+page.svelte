@@ -17,7 +17,7 @@
 	<title>{pageTitle(data.kind === 'post' ? data.post.title : data.section.name)}</title>
 </svelte:head>
 
-<main class="site-container py-8">
+<main class="site-content py-8">
 	{#if data.kind === 'post'}
 		{@const Post = data.post.component}
 		<Breadcrumb sections={data.sections} />
@@ -57,7 +57,7 @@
 			</header>
 
 			<div
-				class="prose max-w-3xl prose-neutral dark:prose-invert prose-h2:mt-12 prose-h2:border-t prose-h2:border-neutral-200 prose-h2:pt-6 dark:prose-h2:border-neutral-800 prose-blockquote:not-italic prose-em:font-semibold prose-em:not-italic prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
+				class="prose max-w-none prose-neutral dark:prose-invert prose-h2:mt-12 prose-h2:border-t prose-h2:border-neutral-200 prose-h2:pt-6 dark:prose-h2:border-neutral-800 prose-blockquote:not-italic prose-em:font-semibold prose-em:not-italic prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
 			>
 				<Post />
 			</div>
@@ -66,9 +66,9 @@
 		<Breadcrumb sections={data.sections} currentIsLast />
 
 		<h1 class="mt-6 text-3xl leading-snug font-bold sm:text-4xl">{data.section.name}</h1>
-		<ul class="mt-8 divide-y divide-neutral-200 dark:divide-neutral-800">
+		<ul class="mt-8 post-list">
 			{#each data.section.posts as post (post.slug)}
-				<li class="py-6 first:pt-0">
+				<li class="px-5 py-5">
 					<PostItem {post} />
 				</li>
 			{/each}

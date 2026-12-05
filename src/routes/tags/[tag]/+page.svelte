@@ -13,7 +13,7 @@
 	<title>{pageTitle(data.tag.name)}</title>
 </svelte:head>
 
-<main class="site-container py-8">
+<main class="site-content py-8">
 	<a
 		href={resolve(localizeHref('/tags'))}
 		class="text-sm text-(--ui-muted-foreground) underline-offset-2 hover:text-(--ui-foreground) hover:underline"
@@ -22,9 +22,9 @@
 	</a>
 	<h1 class="mt-6 text-3xl leading-snug font-bold sm:text-4xl">{data.tag.name}</h1>
 
-	<ul class="mt-8 divide-y divide-neutral-200 dark:divide-neutral-800">
+	<ul class="mt-8 post-list">
 		{#each data.posts as post (post.slug)}
-			<li class="py-6 first:pt-0">
+			<li class="px-5 py-5">
 				<PostItem {post} />
 			</li>
 		{/each}

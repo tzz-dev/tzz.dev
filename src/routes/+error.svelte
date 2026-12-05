@@ -10,7 +10,7 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main class="site-container py-16">
+<main class="site-content py-16">
 	<p class="text-sm font-semibold tracking-wide text-(--accent)">{page.status}</p>
 	<h1 class="mt-2 text-3xl leading-snug font-bold sm:text-4xl">
 		{page.status === 404 ? m.error_title() : page.error?.message}

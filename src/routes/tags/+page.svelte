@@ -12,7 +12,7 @@
 	<title>{pageTitle(m.tags_title())}</title>
 </svelte:head>
 
-<main class="site-container py-8">
+<main class="site-content py-8">
 	<h1 class="text-3xl leading-snug font-bold sm:text-4xl">{m.tags_title()}</h1>
 
 	<ul class="mt-8 flex flex-wrap gap-3">

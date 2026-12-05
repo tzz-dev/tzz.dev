@@ -132,6 +132,30 @@ header [data-slot='menu-trigger']:hover {
 	}
 }
 
+/* The reading column of a page, centred under the full-width header and footer: 48rem of
+   content plus the same side padding as site-container. */
+@utility site-content {
+	width: 100%;
+	max-width: calc(48rem + var(--spacing) * 12);
+	margin-inline: auto;
+	padding-inline: calc(var(--spacing) * 6);
+
+	@media (width >= 40rem) {
+		max-width: calc(48rem + var(--spacing) * 16);
+		padding-inline: calc(var(--spacing) * 8);
+	}
+}
+
+/* A list of posts in a square 1px frame, rows separated by the same line (the line under the header). */
+@utility post-list {
+	--line: color-mix(in oklab, var(--ui-foreground) 30%, var(--canvas));
+	border: 1px solid var(--line);
+
+	& > li + li {
+		border-top: 1px solid var(--line);
+	}
+}
+
 /* Page background (the ui-sdk site's "canvas"). Popups and controls keep --ui-background. */
 :root {
 	--canvas: light-dark(#f6f5ef, #101010);

@@ -11,19 +11,19 @@
 	<title>{SITE_NAME}</title>
 </svelte:head>
 
-<main class="site-container py-8">
+<main class="site-content py-8">
 	<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Tzz.Dev</h1>
 
 	<h2 class="mt-10 text-sm font-semibold tracking-wide text-neutral-500 uppercase">
 		{m.home_latest()}
 	</h2>
-	<ul class="mt-4 divide-y divide-neutral-200 dark:divide-neutral-800">
+	<ul class="mt-4 post-list">
 		{#each data.posts as post (post.slug)}
-			<li class="py-6 first:pt-0">
+			<li class="px-5 py-5">
 				<PostItem {post} heading="h3" />
 			</li>
 		{:else}
-			<li class="py-6 text-neutral-500">{m.posts_empty()}</li>
+			<li class="px-5 py-5 text-neutral-500">{m.posts_empty()}</li>
 		{/each}
 	</ul>
 </main>
