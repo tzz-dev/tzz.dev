@@ -48,7 +48,7 @@
 
 	const links = $derived([
 		{ label: m.nav_home(), to: '/', current: path === '/' },
-		{ label: m.nav_blog(), to: '/blog', current: path.startsWith('/blog') }
+		{ label: m.nav_blog(), to: '/blog', current: path !== '/' }
 	]);
 </script>
 

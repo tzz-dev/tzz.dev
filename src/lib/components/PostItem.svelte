@@ -20,7 +20,7 @@
 	const fmt = $derived(new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long' }));
 </script>
 
-<a href={resolve(localizeHref(`/blog/${post.slug}`) as Path)} class="group block no-underline">
+<a href={resolve(localizeHref(`/${post.slug}`) as Path)} class="group block no-underline">
 	<svelte:element
 		this={heading}
 		class="text-xl font-semibold group-hover:text-(--accent) group-hover:underline"

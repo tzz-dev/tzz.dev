@@ -16,7 +16,7 @@ export function GET() {
 
 	const items = posts
 		.map((post) => {
-			const url = SITE_URL + localizeHref(`/blog/${post.slug}`, { locale });
+			const url = SITE_URL + localizeHref(`/${post.slug}`, { locale });
 			return `
 		<item>
 			<title>${escapeXml(post.title)}</title>

@@ -6,7 +6,7 @@ import { escapeXml } from '#lib/xml.ts';
 export const prerender = true;
 
 type Entry = {
-	/** Unlocalized path, e.g. `/blog/hello`. */
+	/** Unlocalized path, e.g. `/tool/hello`. */
 	path: string;
 	/** Locales this page exists in. */
 	locales: Locale[];
@@ -27,7 +27,7 @@ export function GET() {
 	const posts = new Map<string, Entry>();
 	for (const locale of locales) {
 		for (const post of getPosts(locale)) {
-			const path = `/blog/${post.slug}`;
+			const path = `/${post.slug}`;
 			const entry = posts.get(path) ?? { path, locales: [], lastmod: post.updated ?? post.date };
 			entry.locales.push(locale);
 			const last = post.updated ?? post.date;

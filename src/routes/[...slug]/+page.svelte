@@ -49,7 +49,9 @@
 			{/if}
 		</header>
 
-		<div class="prose max-w-3xl prose-neutral dark:prose-invert">
+		<div
+			class="prose max-w-3xl prose-neutral dark:prose-invert prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
+		>
 			<Post />
 		</div>
 	</article>

@@ -49,7 +49,9 @@ function postDates(): Plugin {
 			// A shallow clone (e.g. CI default) has no real history; its dates would all be wrong.
 			const useGit = git('rev-parse', '--is-shallow-repository') === 'false';
 			const dates: Record<string, { created?: string; updated?: string; mtime: string }> = {};
-			for (const name of readdirSync(POSTS_DIR).filter((n) => n.endsWith('.md'))) {
+			for (const name of readdirSync(POSTS_DIR, { recursive: true })
+				.map(String)
+				.filter((n) => n.endsWith('.md'))) {
 				const file = `${POSTS_DIR}/${name}`;
 				const entry: (typeof dates)[string] = { mtime: statSync(file).mtime.toISOString() };
 				if (useGit) {
