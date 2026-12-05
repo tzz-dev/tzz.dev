@@ -21,6 +21,7 @@ import { enhancedImages } from '@sveltejs/enhanced-img';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { createHighlighter } from 'shiki';
 import { defineConfig, type Plugin } from 'vite';
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -85,6 +86,30 @@ function postDates(): Plugin {
 	};
 }
 
+// Syntax highlighting for fenced code, with the theme the old Hugo site used (monokai).
+// Fences with no language, or one not listed here, are shown as plain text in the same box.
+const shiki = await createHighlighter({
+	themes: ['monokai'],
+	langs: [
+		'bash',
+		'css',
+		'diff',
+		'go',
+		'html',
+		'ini',
+		'js',
+		'json',
+		'md',
+		'php',
+		'sql',
+		'svelte',
+		'toml',
+		'ts',
+		'yaml'
+	]
+});
+const shikiLangs = new Set(shiki.getLoadedLanguages());
+
 export default defineConfig({
 	plugins: [
 		postDates(),
@@ -92,6 +117,11 @@ export default defineConfig({
 			extensions: ['.md', '.svx'],
 			heading_ids: true,
 			unwrap_images: true,
+			highlight: (code, { lang }) =>
+				shiki.codeToHtml(code.replace(/\n$/, ''), {
+					lang: shikiLangs.has(lang) ? lang : 'text',
+					theme: 'monokai'
+				}),
 			plugins: [
 				callouts(),
 				elements(),
@@ -129,7 +159,16 @@ export default defineConfig({
 			prerender: {
 				// Nothing links to the feeds, the sitemap or the other languages' home pages
 				// (the language switcher is a dropdown), so the crawler can't find them.
-				entries: ['*', '/zh', '/en', '/tags', '/rss.xml', '/zh/rss.xml', '/en/rss.xml', '/sitemap.xml']
+				entries: [
+					'*',
+					'/zh',
+					'/en',
+					'/tags',
+					'/rss.xml',
+					'/zh/rss.xml',
+					'/en/rss.xml',
+					'/sitemap.xml'
+				]
 			}
 		}),
 

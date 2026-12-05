@@ -172,3 +172,19 @@ body {
 	border-color: var(--ui-foreground);
 	background: transparent;
 }
+
+/* Line numbers in code blocks, as on the old Hugo site. Shiki puts each line in .line. */
+.shiki code {
+	counter-reset: line;
+}
+
+.shiki .line::before {
+	content: counter(line);
+	counter-increment: line;
+	display: inline-block;
+	width: 2ch;
+	margin-right: 1.5em;
+	text-align: right;
+	color: #75715e;
+	user-select: none;
+}
