@@ -20,7 +20,7 @@
 				<PostItem {post} />
 			</li>
 		{:else}
-			<li class="px-5 py-5 text-neutral-500">{m.posts_empty()}</li>
+			<li class="px-5 py-5 text-neutral-600 dark:text-neutral-400">{m.posts_empty()}</li>
 		{/each}
 	</ul>
 </main>

@@ -25,7 +25,9 @@
 		<article class="mt-6">
 			<header class="mb-8 border-b border-neutral-200 pb-6 dark:border-neutral-800">
 				<h1 class="text-3xl leading-snug font-bold sm:text-4xl">{data.post.title}</h1>
-				<div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-500">
+				<div
+					class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400"
+				>
 					<time datetime={data.post.date}>{fmt.format(new Date(data.post.date))}</time>
 					{#if data.post.updated}
 						<span>

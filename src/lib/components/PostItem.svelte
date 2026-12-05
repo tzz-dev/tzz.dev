@@ -31,7 +31,9 @@
 			{post.title}
 		</a>
 	</svelte:element>
-	<div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500">
+	<div
+		class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400"
+	>
 		<time datetime={post.date}>{fmt.format(new Date(post.date))}</time>
 		{#if post.tags?.length}
 			<ul class="flex flex-wrap gap-2">
@@ -39,7 +41,7 @@
 					<li>
 						<a
 							href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`))}
-							class="relative z-1 block rounded bg-black/5 px-2 py-0.5 text-neutral-500 no-underline hover:text-(--accent) dark:bg-white/10"
+							class="relative z-1 block rounded bg-black/5 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-white/10 dark:text-neutral-400"
 						>
 							{tag}
 						</a>

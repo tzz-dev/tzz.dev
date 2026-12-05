@@ -23,11 +23,11 @@
 					class="block rounded bg-black/5 px-3 py-1 no-underline hover:text-(--accent) dark:bg-white/10"
 				>
 					{tag.name}
-					<span class="text-sm text-neutral-500">{tag.count}</span>
+					<span class="text-sm text-neutral-600 dark:text-neutral-400">{tag.count}</span>
 				</a>
 			</li>
 		{:else}
-			<li class="text-neutral-500">{m.posts_empty()}</li>
+			<li class="text-neutral-600 dark:text-neutral-400">{m.posts_empty()}</li>
 		{/each}
 	</ul>
 </main>

@@ -16,7 +16,7 @@
 		{page.status === 404 ? m.error_title() : page.error?.message}
 	</h1>
 	{#if page.status === 404}
-		<p class="mt-4 text-neutral-500">{m.error_description()}</p>
+		<p class="mt-4 text-neutral-600 dark:text-neutral-400">{m.error_description()}</p>
 	{/if}
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 	<a href={localizeHref('/')} class="mt-8 inline-block underline hover:text-(--accent)">
