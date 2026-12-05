@@ -20,7 +20,7 @@
 	>
 		← {m.tags_title()}
 	</a>
-	<h1 class="mt-6 text-3xl font-bold leading-snug sm:text-4xl">{data.tag.name}</h1>
+	<h1 class="mt-6 text-3xl leading-snug font-bold sm:text-4xl">{data.tag.name}</h1>
 
 	<ul class="mt-8 divide-y divide-neutral-200 dark:divide-neutral-800">
 		{#each data.posts as post (post.slug)}

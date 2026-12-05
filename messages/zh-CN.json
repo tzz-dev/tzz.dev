@@ -14,5 +14,8 @@
 	"site_description": "日常的开发笔记，偶尔也写写私事。",
 	"post_reading_time": "阅读本文大约需要 {minutes} 分钟。",
 	"tags_title": "标签",
-	"back_to_top": "回到顶部"
+	"back_to_top": "回到顶部",
+	"error_title": "页面不存在",
+	"error_description": "你要找的页面不存在，或者已经被移动。",
+	"error_home": "返回首页"
 }

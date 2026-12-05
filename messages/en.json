@@ -14,5 +14,8 @@
 	"site_description": "Daily development notes, and now and then something personal.",
 	"post_reading_time": "About {minutes} min read.",
 	"tags_title": "Tags",
-	"back_to_top": "Back to top"
+	"back_to_top": "Back to top",
+	"error_title": "Page not found",
+	"error_description": "The page you are looking for doesn't exist or may have moved.",
+	"error_home": "Back to home"
 }

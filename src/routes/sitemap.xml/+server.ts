@@ -1,6 +1,7 @@
-import { localizeHref, locales, type Locale } from '#lib/paraglide/runtime.js';
+import { locales, type Locale } from '#lib/paraglide/runtime.js';
 import { getPosts } from '#lib/posts.ts';
-import { SITE_URL } from '#lib/site.ts';
+import { getTags } from '#lib/tags.ts';
+import { urlFor } from '#lib/site.ts';
 import { escapeXml } from '#lib/xml.ts';
 
 export const prerender = true;
@@ -13,14 +14,11 @@ type Entry = {
 	lastmod?: string;
 };
 
-function urlFor(path: string, locale: Locale) {
-	return SITE_URL + localizeHref(path, { locale });
-}
-
 export function GET() {
 	const entries: Entry[] = [
 		{ path: '/', locales: [...locales] },
-		{ path: '/blog', locales: [...locales] }
+		{ path: '/blog', locales: [...locales] },
+		{ path: '/tags', locales: [...locales] }
 	];
 
 	// A post exists only in the locales that have a file for it.
@@ -36,6 +34,22 @@ export function GET() {
 		}
 	}
 	entries.push(...posts.values());
+
+	// Folder pages (/tool/hugo) and tag pages, again only in the locales that have posts for them.
+	const lists = new Map<string, Entry>();
+	const addList = (path: string, locale: Locale) => {
+		const entry = lists.get(path) ?? { path, locales: [] };
+		if (!entry.locales.includes(locale)) entry.locales.push(locale);
+		lists.set(path, entry);
+	};
+	for (const locale of locales) {
+		for (const post of getPosts(locale)) {
+			const parts = post.slug.split('/').slice(0, -1);
+			parts.forEach((_, i) => addList('/' + parts.slice(0, i + 1).join('/'), locale));
+		}
+		for (const tag of getTags(locale)) addList(`/tags/${tag.slug}`, locale);
+	}
+	entries.push(...lists.values());
 
 	// One <url> per page and locale, each listing every language version as an alternate.
 	const urls = entries.flatMap((entry) =>

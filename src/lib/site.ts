@@ -1,3 +1,5 @@
+import { localizeHref, type Locale } from '#lib/paraglide/runtime.js';
+
 export const SITE_URL = 'https://tzz.dev';
 export const SITE_NAME = 'Tzz.Dev';
 /** Default share-card image (1200x630) and the X account that Twitter cards credit. */
@@ -11,3 +13,6 @@ export const TWITTER_URL = 'https://x.com/tzz_dev';
 export const ADSENSE_ID = 'ca-pub-9168205516410210';
 /** Google Tag Manager container. Google Analytics 4 (G-YTV79RC16K) is configured inside it. */
 export const GTM_ID = 'GTM-M4V8KQPK';
+/** Absolute URL of an unlocalized path in a language, without the trailing slash (`/zh/` is redirected to `/zh`). */
+export const urlFor = (path: string, locale: Locale) =>
+	SITE_URL + localizeHref(path, { locale }).replace(/(.)\/$/, '$1');

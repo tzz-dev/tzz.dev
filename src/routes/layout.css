@@ -140,7 +140,8 @@ header [data-slot='menu-trigger']:hover {
 
 	/* Same stack as the shusshin-saisoku site: Japanese system gothic first, Noto Sans JP as a fallback. */
 	--ui-font-sans: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
-	--ui-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Kaku Gothic ProN', Meiryo;
+	--ui-font-mono:
+		ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Kaku Gothic ProN', Meiryo;
 }
 
 @theme {

@@ -11,7 +11,7 @@
 </svelte:head>
 
 <main class="site-container py-8">
-	<h1 class="text-3xl font-bold leading-snug sm:text-4xl">{m.nav_blog()}</h1>
+	<h1 class="text-3xl leading-snug font-bold sm:text-4xl">{m.nav_blog()}</h1>
 
 	<ul class="mt-8 divide-y divide-neutral-200 dark:divide-neutral-800">
 		{#each data.posts as post (post.slug)}

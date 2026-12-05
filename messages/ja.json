@@ -14,5 +14,8 @@
 	"site_description": "日々の開発メモ、たまにはプライベートのことも。",
 	"post_reading_time": "この記事を読むのに必要な時間は約{minutes}分です。",
 	"tags_title": "タグ",
-	"back_to_top": "ページの先頭へ"
+	"back_to_top": "ページの先頭へ",
+	"error_title": "ページが見つかりません",
+	"error_description": "お探しのページは存在しないか、移動した可能性があります。",
+	"error_home": "ホームへ戻る"
 }

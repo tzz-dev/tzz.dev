@@ -12,7 +12,15 @@
 		localizeHref,
 		locales
 	} from '#lib/paraglide/runtime.js';
-	import { ADSENSE_ID, GTM_ID, OG_IMAGE, SITE_NAME, SITE_URL, TWITTER_HANDLE } from '#lib/site.ts';
+	import {
+		ADSENSE_ID,
+		GTM_ID,
+		OG_IMAGE,
+		SITE_NAME,
+		SITE_URL,
+		TWITTER_HANDLE,
+		urlFor
+	} from '#lib/site.ts';
 	import BackToTop from '#lib/components/BackToTop.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -25,7 +33,7 @@
 	const alternates = $derived(
 		locales.filter((l) => !page.data.availableLocales || page.data.availableLocales.includes(l))
 	);
-	const href = (locale: string) => SITE_URL + localizeHref(path, { locale: locale as never });
+	const href = (locale: string) => urlFor(path, locale as never);
 	const description = $derived(page.data.post?.description ?? m.site_description());
 
 	// Share card (Open Graph / Twitter): the title of whatever page this is.
