@@ -13,14 +13,14 @@
 </svelte:head>
 
 <main class="site-container py-8">
-	<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{m.tags_title()}</h1>
+	<h1 class="text-3xl font-bold leading-snug sm:text-4xl">{m.tags_title()}</h1>
 
 	<ul class="mt-8 flex flex-wrap gap-3">
 		{#each data.tags as tag (tag.slug)}
 			<li>
 				<a
 					href={resolve(localizeHref(`/tags/${encodeURIComponent(tag.slug)}`) as Path)}
-					class="block rounded bg-neutral-100 px-3 py-1 no-underline hover:text-(--accent) dark:bg-neutral-800"
+					class="block rounded bg-black/5 px-3 py-1 no-underline hover:text-(--accent) dark:bg-white/10"
 				>
 					{tag.name}
 					<span class="text-sm text-neutral-500">{tag.count}</span>

@@ -137,10 +137,22 @@ header [data-slot='menu-trigger']:hover {
 	   --accent-strong for fills that carry white text (about 4.7:1 contrast). */
 	--accent: #e94f2e;
 	--accent-strong: #cf3e20;
+
+	/* Same stack as the shusshin-saisoku site: Japanese system gothic first, Noto Sans JP as a fallback. */
+	--ui-font-sans: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
+	--ui-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Kaku Gothic ProN', Meiryo;
+}
+
+@theme {
+	--font-sans: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Noto Sans JP', Meiryo, sans-serif;
 }
 
 body {
 	background: var(--canvas);
+	/* Break lines between Japanese phrases, and space CJK against Latin text. */
+	word-break: auto-phrase;
+	text-autospace: normal;
+	font-synthesis: none;
 }
 
 /* Theme switcher in the footer, like the ui-sdk site: three 32px square icon buttons 4px

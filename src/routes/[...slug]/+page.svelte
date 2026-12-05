@@ -24,8 +24,8 @@
 
 		<article class="mt-6">
 			<header class="mb-8 border-b border-neutral-200 pb-6 dark:border-neutral-800">
-				<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{data.post.title}</h1>
-				<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500">
+				<h1 class="text-3xl font-bold leading-snug sm:text-4xl">{data.post.title}</h1>
+				<div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-500">
 					<time datetime={data.post.date}>{fmt.format(new Date(data.post.date))}</time>
 					{#if data.post.updated}
 						<span>
@@ -41,7 +41,7 @@
 							<li>
 								<a
 									href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`) as Path)}
-									class="block rounded bg-neutral-100 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-neutral-800 dark:text-neutral-300"
+									class="block rounded bg-black/5 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-white/10 dark:text-neutral-300"
 								>
 									{tag}
 								</a>
@@ -57,7 +57,7 @@
 			</header>
 
 			<div
-				class="prose max-w-3xl prose-neutral dark:prose-invert prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
+				class="prose max-w-3xl prose-neutral dark:prose-invert prose-em:font-semibold prose-em:not-italic prose-blockquote:not-italic prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
 			>
 				<Post />
 			</div>
@@ -65,7 +65,7 @@
 	{:else}
 		<Breadcrumb sections={data.sections} currentIsLast />
 
-		<h1 class="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">{data.section.name}</h1>
+		<h1 class="mt-6 text-3xl font-bold leading-snug sm:text-4xl">{data.section.name}</h1>
 		<ul class="mt-8 divide-y divide-neutral-200 dark:divide-neutral-800">
 			{#each data.section.posts as post (post.slug)}
 				<li class="py-6 first:pt-0">

@@ -40,7 +40,7 @@
 					<li>
 						<a
 							href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`) as Path)}
-							class="relative z-10 block rounded bg-neutral-100 px-2 py-0.5 text-neutral-500 no-underline hover:text-(--accent) dark:bg-neutral-800"
+							class="relative z-10 block rounded bg-black/5 px-2 py-0.5 text-neutral-500 no-underline hover:text-(--accent) dark:bg-white/10"
 						>
 							{tag}
 						</a>
