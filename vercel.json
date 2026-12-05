@@ -1,0 +1,3 @@
+{
+	"redirects": [{ "source": "/index.xml", "destination": "/rss.xml", "permanent": true }]
+}

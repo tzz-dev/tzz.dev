@@ -1,9 +1,14 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
+	import { SITE_NAME } from '#lib/site.ts';
 	import PostItem from '#lib/components/PostItem.svelte';
 
 	let { data } = $props();
 </script>
+
+<svelte:head>
+	<title>{SITE_NAME}</title>
+</svelte:head>
 
 <main class="site-container py-8">
 	<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Tzz.Dev</h1>

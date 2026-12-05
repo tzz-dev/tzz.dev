@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
+	import { pageTitle } from '#lib/site.ts';
 	import PostItem from '#lib/components/PostItem.svelte';
 
 	let { data } = $props();
 </script>
 
 <svelte:head>
-	<title>{m.nav_blog()}</title>
+	<title>{pageTitle(m.nav_blog())}</title>
 </svelte:head>
 
 <main class="site-container py-8">
