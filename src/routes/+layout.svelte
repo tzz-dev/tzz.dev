@@ -20,10 +20,6 @@
 		TWITTER_HANDLE,
 		urlFor
 	} from '#lib/site.ts';
-	// The web fonts are big (hundreds of unicode-range slices), so they load in a separate
-	// stylesheet that does not block rendering; only the current language's font is requested.
-	import jaFont from '#lib/fonts/ja.css?url';
-	import zhFont from '#lib/fonts/zh-CN.css?url';
 	import BackToTop from '#lib/components/BackToTop.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -51,7 +47,6 @@
 					? m.tags_title()
 					: SITE_NAME)
 	);
-	const fontCss = $derived(getLocale() === 'ja' ? jaFont : getLocale() === 'zh-CN' ? zhFont : null);
 	const post = $derived(page.data.post);
 	const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : SITE_URL + url);
 	// A post's own `image`, else the card drawn for it at build time, else the site card.
@@ -107,12 +102,6 @@
 		title={SITE_NAME}
 		href={resolve(localizeHref('/rss.xml'))}
 	/>
-	{#if fontCss}
-		<!-- Loaded as print media and switched to all once it arrives, so it never blocks the first paint. -->
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -- fixed markup; only the build's own stylesheet URL is interpolated -->
-		{@html `<link rel="stylesheet" href="${fontCss}" media="print" onload="this.media='all'">`}
-		<noscript><link rel="stylesheet" href={fontCss} /></noscript>
-	{/if}
 	{#if import.meta.env.PROD}
 		<!-- Google Tag Manager and AdSense, production only. -->
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- fixed Google snippet; only GTM_ID is interpolated -->

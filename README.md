@@ -49,7 +49,7 @@ draft: true # 任意。本番ビルドでは非公開
 
 - 言語は URL で決まります: `/` (ja)、`/zh`、`/en`。設定は `vite.config.ts` の Paraglide プラグインにあります。
 - UI の文言は `messages/{ja,zh-CN,en}.json` にあります。
-- 日本語は Noto Sans JP、中国語は Noto Sans SC を自前ホストしています (`src/routes/layout.css`)。
+- フォントはシステムフォントのみです (`src/routes/layout.css`)。ウェブフォントの読み込みによるレイアウトシフトを避けるため、言語ごとのフォント指定だけにしています。
 
 ## 計測と広告
 

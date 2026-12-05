@@ -165,20 +165,19 @@ header [data-slot='menu-trigger']:hover {
 	/* The ui-sdk components follow the same stack as the page (Tailwind's --font-sans, set below). */
 	--ui-font-sans: var(--font-sans);
 	--ui-font-mono:
-		ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Noto Sans JP Variable', 'Hiragino Sans',
-		Meiryo;
+		ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Sans', Meiryo, 'Yu Gothic';
 }
 
-/* Fonts per language, like VitePress: kana/kanji and hanzi come from the system's own gothic faces. */
+/* System fonts only, per language, like VitePress: a web font swapping in moved the text and gave a
+   layout shift of 0.5 on a phone. 'Noto Sans JP' / 'Noto Sans CJK ...' are used when installed. */
 @theme {
 	--font-sans:
-		'Noto Sans JP Variable', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, 'Yu Gothic',
-		sans-serif;
+		'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP',
+		'Noto Sans CJK JP', sans-serif;
 }
 
 :root:lang(zh-CN) {
-	--font-sans:
-		'Noto Sans SC Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+	--font-sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
 }
 
 :root:lang(en) {
