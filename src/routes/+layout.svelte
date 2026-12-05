@@ -42,7 +42,10 @@
 	);
 	const post = $derived(page.data.post);
 	const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : SITE_URL + url);
-	const ogImage = $derived(absolute(post?.image ?? OG_IMAGE));
+	// A post's own `image`, else the card drawn for it at build time, else the site card.
+	const ogImage = $derived(
+		absolute(post?.image ?? (post ? localizeHref(`/og/${post.slug}/image.png`) : OG_IMAGE))
+	);
 </script>
 
 <svelte:head>
@@ -65,7 +68,7 @@
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
 	{/if}
-	<meta property="og:image:alt" content={SITE_NAME} />
+	<meta property="og:image:alt" content={ogTitle} />
 	{#if post}
 		<meta property="article:published_time" content={post.date} />
 		{#if post.updated}

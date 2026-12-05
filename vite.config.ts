@@ -110,6 +110,17 @@ const shiki = await createHighlighter({
 });
 const shikiLangs = new Set(shiki.getLoadedLanguages());
 
+/** The share-card URL of every post, per language: /og/<slug>/image.png, /zh/og/..., /en/og/... */
+function ogCardEntries(): `/${string}`[] {
+	const prefix: Record<string, string> = { ja: '', 'zh-CN': '/zh', en: '/en' };
+	return readdirSync(POSTS_DIR, { recursive: true })
+		.map(String)
+		.flatMap((file) => {
+			const m = file.match(/^(.+)\.([^./]+)\.md$/);
+			return m && m[2] in prefix ? [`${prefix[m[2]]}/og/${m[1]}/image.png` as `/${string}`] : [];
+		});
+}
+
 export default defineConfig({
 	plugins: [
 		postDates(),
@@ -167,7 +178,8 @@ export default defineConfig({
 					'/rss.xml',
 					'/zh/rss.xml',
 					'/en/rss.xml',
-					'/sitemap.xml'
+					'/sitemap.xml',
+					...ogCardEntries()
 				]
 			}
 		}),
