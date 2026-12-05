@@ -123,9 +123,30 @@ function ogCardEntries(): `/${string}`[] {
 		});
 }
 
+/**
+ * The Fontsource stylesheets say `font-display: swap`, which swaps the web font in whenever it
+ * arrives and reflows the text (a big layout shift on a phone). `optional` uses the web font only
+ * if it is ready almost at once, otherwise the page keeps the system font until the next visit.
+ */
+function fontDisplayOptional(): Plugin {
+	return {
+		name: 'font-display-optional',
+		apply: 'build',
+		// The stylesheet's @imports are only inlined late, so change the finished files.
+		generateBundle(_, bundle) {
+			for (const file of Object.values(bundle)) {
+				if (file.type !== 'asset' || !/\/(ja|zh-CN)\.[^/]+\.css$/.test(file.fileName)) continue;
+				const css = String(file.source).replaceAll('font-display:swap', 'font-display:optional');
+				file.source = css.replaceAll('font-display: swap', 'font-display: optional');
+			}
+		}
+	};
+}
+
 export default defineConfig({
 	plugins: [
 		postDates(),
+		fontDisplayOptional(),
 		mdsvex({
 			extensions: ['.md', '.svx'],
 			heading_ids: true,
