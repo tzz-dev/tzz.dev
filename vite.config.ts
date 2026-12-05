@@ -23,7 +23,7 @@ import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin } from 'vite';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
 
 const POSTS_DIR = 'src/content/posts';
 
@@ -38,6 +38,17 @@ function git(...args: string[]) {
 	}
 }
 
+/** Minutes to read a post: CJK characters count as words (500/min), other words 200/min. */
+function readingMinutes(file: string) {
+	const body = readFileSync(file, 'utf8').replace(/^---\n[\s\S]*?\n---\n?/, '');
+	const cjk = (body.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Hangul}]/gu) ?? []).length;
+	const words = body
+		.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Hangul}]/gu, ' ')
+		.split(/\s+/)
+		.filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+	return Math.max(1, Math.ceil(cjk / 500 + words / 200));
+}
+
 /** Virtual module: per-post created (first commit) / updated (last commit) dates from git. */
 function postDates(): Plugin {
 	const id = 'virtual:post-dates';
@@ -48,12 +59,18 @@ function postDates(): Plugin {
 			if (resolved !== '\0' + id) return;
 			// A shallow clone (e.g. CI default) has no real history; its dates would all be wrong.
 			const useGit = git('rev-parse', '--is-shallow-repository') === 'false';
-			const dates: Record<string, { created?: string; updated?: string; mtime: string }> = {};
+			const dates: Record<
+				string,
+				{ created?: string; updated?: string; mtime: string; minutes: number }
+			> = {};
 			for (const name of readdirSync(POSTS_DIR, { recursive: true })
 				.map(String)
 				.filter((n) => n.endsWith('.md'))) {
 				const file = `${POSTS_DIR}/${name}`;
-				const entry: (typeof dates)[string] = { mtime: statSync(file).mtime.toISOString() };
+				const entry: (typeof dates)[string] = {
+					mtime: statSync(file).mtime.toISOString(),
+					minutes: readingMinutes(file)
+				};
 				if (useGit) {
 					entry.created =
 						git('log', '--follow', '--diff-filter=A', '--format=%aI', '--', file)
@@ -112,7 +129,7 @@ export default defineConfig({
 			prerender: {
 				// Nothing links to the feeds, the sitemap or the other languages' home pages
 				// (the language switcher is a dropdown), so the crawler can't find them.
-				entries: ['*', '/zh', '/en', '/rss.xml', '/zh/rss.xml', '/en/rss.xml', '/sitemap.xml']
+				entries: ['*', '/zh', '/en', '/tags', '/rss.xml', '/zh/rss.xml', '/en/rss.xml', '/sitemap.xml']
 			}
 		}),
 

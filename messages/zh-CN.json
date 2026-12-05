@@ -10,5 +10,9 @@
 	"theme_label": "主题",
 	"theme_system": "跟随系统",
 	"theme_light": "浅色",
-	"theme_dark": "深色"
+	"theme_dark": "深色",
+	"site_description": "日常的开发笔记，偶尔也写写私事。",
+	"post_reading_time": "阅读本文大约需要 {minutes} 分钟。",
+	"tags_title": "标签",
+	"back_to_top": "回到顶部"
 }

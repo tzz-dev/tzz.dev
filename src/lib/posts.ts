@@ -39,6 +39,7 @@ export function getPosts(locale: string) {
 					slug: m[1],
 					...fm,
 					date,
+					minutes: g?.minutes ?? 1,
 					updated: updated && updated.slice(0, 10) !== date.slice(0, 10) ? updated : undefined,
 					component: module.default
 				}

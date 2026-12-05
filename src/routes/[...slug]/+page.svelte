@@ -3,56 +3,75 @@
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
+	import { pageTitle } from '#lib/site.ts';
+	import { tagSlug } from '#lib/tags.ts';
+	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
+	import PostItem from '#lib/components/PostItem.svelte';
 
 	let { data } = $props();
 
-	const Post = $derived(data.post.component);
 	const fmt = $derived(new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long' }));
 </script>
 
 <svelte:head>
-	<title>{data.post.title}</title>
-	{#if data.post.description}
-		<meta name="description" content={data.post.description} />
-	{/if}
+	<title>{pageTitle(data.kind === 'post' ? data.post.title : data.section.name)}</title>
 </svelte:head>
 
 <main class="site-container py-8">
-	<a
-		href={resolve(localizeHref('/blog') as Path)}
-		class="text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-	>
-		← {m.nav_blog()}
-	</a>
+	{#if data.kind === 'post'}
+		{@const Post = data.post.component}
+		<Breadcrumb sections={data.sections} />
 
-	<article class="mt-6">
-		<header class="mb-8 border-b border-neutral-200 pb-6 dark:border-neutral-800">
-			<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{data.post.title}</h1>
-			<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500">
-				<time datetime={data.post.date}>{fmt.format(new Date(data.post.date))}</time>
-				{#if data.post.updated}
-					<span>
-						· {m.post_updated()}
-						<time datetime={data.post.updated}>{fmt.format(new Date(data.post.updated))}</time>
-					</span>
-				{/if}
+		<article class="mt-6">
+			<header class="mb-8 border-b border-neutral-200 pb-6 dark:border-neutral-800">
+				<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{data.post.title}</h1>
+				<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500">
+					<time datetime={data.post.date}>{fmt.format(new Date(data.post.date))}</time>
+					{#if data.post.updated}
+						<span>
+							· {m.post_updated()}
+							<time datetime={data.post.updated}>{fmt.format(new Date(data.post.updated))}</time>
+						</span>
+					{/if}
+					<span>· {m.post_reading_time({ minutes: data.post.minutes })}</span>
+				</div>
 				{#if data.post.tags?.length}
-					<ul class="flex gap-2">
+					<ul class="mt-3 flex flex-wrap gap-2 text-sm">
 						{#each data.post.tags as tag (tag)}
-							<li class="rounded bg-neutral-100 px-2 py-0.5 dark:bg-neutral-800">{tag}</li>
+							<li>
+								<a
+									href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`) as Path)}
+									class="block rounded bg-neutral-100 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-neutral-800 dark:text-neutral-300"
+								>
+									{tag}
+								</a>
+							</li>
 						{/each}
 					</ul>
 				{/if}
-			</div>
-			{#if data.post.description}
-				<p class="mt-4 text-lg text-neutral-600 dark:text-neutral-300">{data.post.description}</p>
-			{/if}
-		</header>
+				{#if data.post.description}
+					<p class="mt-4 text-lg text-neutral-600 dark:text-neutral-300">
+						{data.post.description}
+					</p>
+				{/if}
+			</header>
 
-		<div
-			class="prose max-w-3xl prose-neutral dark:prose-invert prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
-		>
-			<Post />
-		</div>
-	</article>
+			<div
+				class="prose max-w-3xl prose-neutral dark:prose-invert prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
+			>
+				<Post />
+			</div>
+		</article>
+	{:else}
+		<Breadcrumb sections={data.sections} currentIsLast />
+
+		<h1 class="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">{data.section.name}</h1>
+		<ul class="mt-8 divide-y divide-neutral-200 dark:divide-neutral-800">
+			{#each data.section.posts as post (post.slug)}
+				<li class="py-6 first:pt-0">
+					<PostItem {post} />
+				</li>
+			{/each}
+		</ul>
+	{/if}
 </main>

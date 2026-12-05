@@ -10,5 +10,9 @@
 	"theme_label": "Theme",
 	"theme_system": "System",
 	"theme_light": "Light",
-	"theme_dark": "Dark"
+	"theme_dark": "Dark",
+	"site_description": "Daily development notes, and now and then something personal.",
+	"post_reading_time": "About {minutes} min read.",
+	"tags_title": "Tags",
+	"back_to_top": "Back to top"
 }
