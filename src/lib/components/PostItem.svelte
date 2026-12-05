@@ -22,7 +22,7 @@
 </script>
 
 <!-- The title link stretches over the whole item (after:inset-0) so the item is one click target;
-     the tag links sit above it (z-10), as links cannot be nested. -->
+     the tag links sit above it (z-1, below the sticky header), as links cannot be nested. -->
 <div class="group relative">
 	<svelte:element this={heading} class="text-xl font-semibold group-hover:text-(--accent)">
 		<a
@@ -40,7 +40,7 @@
 					<li>
 						<a
 							href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`) as Path)}
-							class="relative z-10 block rounded bg-black/5 px-2 py-0.5 text-neutral-500 no-underline hover:text-(--accent) dark:bg-white/10"
+							class="relative z-1 block rounded bg-black/5 px-2 py-0.5 text-neutral-500 no-underline hover:text-(--accent) dark:bg-white/10"
 						>
 							{tag}
 						</a>
