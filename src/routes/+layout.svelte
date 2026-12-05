@@ -1,6 +1,5 @@
 <script lang="ts">
 	import './layout.css';
-	import type { Path } from '$app/types';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import favicon from '#lib/assets/favicon.svg';
@@ -101,10 +100,11 @@
 		rel="alternate"
 		type="application/rss+xml"
 		title={SITE_NAME}
-		href={resolve(localizeHref('/rss.xml') as Path)}
+		href={resolve(localizeHref('/rss.xml'))}
 	/>
 	{#if import.meta.env.PROD}
 		<!-- Google Tag Manager and AdSense, production only. -->
+		<!-- eslint-disable-next-line svelte/no-at-html-tags -- fixed Google snippet; only GTM_ID is interpolated -->
 		{@html `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>`}
 		<script
 			async

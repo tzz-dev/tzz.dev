@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
+	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/site.ts';
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -19,7 +19,7 @@
 		{#each data.tags as tag (tag.slug)}
 			<li>
 				<a
-					href={resolve(localizeHref(`/tags/${encodeURIComponent(tag.slug)}`) as Path)}
+					href={resolve(localizeHref(`/tags/${encodeURIComponent(tag.slug)}`))}
 					class="block rounded bg-black/5 px-3 py-1 no-underline hover:text-(--accent) dark:bg-white/10"
 				>
 					{tag.name}

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
@@ -43,7 +42,7 @@
 	function switchLocale(value: string) {
 		const locale = locales.find((l) => l === value);
 		if (!locale || locale === currentLocale) return;
-		window.location.assign(resolve(localizeHref(page.url.pathname, { locale }) as Path));
+		window.location.assign(resolve(localizeHref(page.url.pathname, { locale })));
 	}
 
 	const links = $derived([
@@ -56,7 +55,7 @@
 	<div class="site-container flex h-16 items-center justify-between">
 		<div class="flex items-center gap-6">
 			<a
-				href={resolve(localizeHref('/') as Path)}
+				href={resolve(localizeHref('/'))}
 				aria-label={SITE_NAME}
 				class="block size-[42px] text-(--ui-foreground)"
 			>
@@ -66,10 +65,7 @@
 				<NavigationMenuList>
 					{#each links as link (link.to)}
 						<NavigationMenuItem>
-							<NavigationMenuLink
-								href={resolve(localizeHref(link.to) as Path)}
-								current={link.current}
-							>
+							<NavigationMenuLink href={resolve(localizeHref(link.to))} current={link.current}>
 								{link.label}
 							</NavigationMenuLink>
 						</NavigationMenuItem>
@@ -95,6 +91,7 @@
 				</MenuContent>
 			</Menu>
 
+			<!-- eslint-disable svelte/no-navigation-without-resolve -- the next two links are external -->
 			<a
 				href={GITHUB_URL}
 				target="_blank"
@@ -124,6 +121,7 @@
 					/>
 				</svg>
 			</a>
+			<!-- eslint-enable svelte/no-navigation-without-resolve -->
 		</div>
 	</div>
 	<div class="site-container" aria-hidden="true">

@@ -1,6 +1,7 @@
+import type { PageLoad } from './$types';
 import { getLocale } from '#lib/paraglide/runtime.js';
 import { getTags } from '#lib/tags.ts';
 
-export function load() {
+export const load: PageLoad = () => {
 	return { tags: getTags(getLocale()) };
-}
+};

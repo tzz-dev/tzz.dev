@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
 import { getLocale } from '#lib/paraglide/runtime.js';
 import { getPosts } from '#lib/posts.ts';
 import { sectionName } from '#lib/sections.ts';
@@ -8,7 +9,7 @@ import { SITE_NAME } from '#lib/site.ts';
 // The files to build are listed in `prerender.entries` in vite.config.ts.
 export const prerender = true;
 
-export async function GET({ params }) {
+export const GET: RequestHandler = async ({ params }) => {
 	const locale = getLocale();
 	const post = getPosts(locale).find((p) => p.slug === params.slug);
 	if (!post) error(404, 'Post not found');
@@ -26,4 +27,4 @@ export async function GET({ params }) {
 	return new Response(new Uint8Array(png), {
 		headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=31536000, immutable' }
 	});
-}
+};

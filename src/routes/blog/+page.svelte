@@ -1,9 +1,10 @@
 <script lang="ts">
+	import type { PageProps } from './$types';
 	import { m } from '#lib/paraglide/messages.js';
 	import { pageTitle } from '#lib/site.ts';
 	import PostItem from '#lib/components/PostItem.svelte';
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

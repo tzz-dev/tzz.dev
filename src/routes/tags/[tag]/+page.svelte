@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
+	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/site.ts';
 	import PostItem from '#lib/components/PostItem.svelte';
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -15,7 +15,7 @@
 
 <main class="site-container py-8">
 	<a
-		href={resolve(localizeHref('/tags') as Path)}
+		href={resolve(localizeHref('/tags'))}
 		class="text-sm text-(--ui-muted-foreground) underline-offset-2 hover:text-(--ui-foreground) hover:underline"
 	>
 		← {m.tags_title()}

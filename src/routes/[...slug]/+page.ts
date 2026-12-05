@@ -1,9 +1,10 @@
+import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import { getLocale, locales } from '#lib/paraglide/runtime.js';
 import { getPosts } from '#lib/posts.ts';
 import { getSection, sectionsOf } from '#lib/sections.ts';
 
-export function load({ params }) {
+export const load: PageLoad = ({ params }) => {
 	const locale = getLocale();
 	const post = getPosts(locale).find((p) => p.slug === params.slug);
 
@@ -32,4 +33,4 @@ export function load({ params }) {
 	}
 
 	error(404, 'Not found');
-}
+};

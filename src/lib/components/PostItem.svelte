@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { tagSlug } from '#lib/tags.ts';
@@ -26,7 +25,7 @@
 <div class="group relative">
 	<svelte:element this={heading} class="text-xl font-semibold group-hover:text-(--accent)">
 		<a
-			href={resolve(localizeHref(`/${post.slug}`) as Path)}
+			href={resolve(localizeHref(`/${post.slug}`))}
 			class="no-underline group-hover:underline after:absolute after:inset-0"
 		>
 			{post.title}
@@ -39,7 +38,7 @@
 				{#each post.tags as tag (tag)}
 					<li>
 						<a
-							href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`) as Path)}
+							href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`))}
 							class="relative z-1 block rounded bg-black/5 px-2 py-0.5 text-neutral-500 no-underline hover:text-(--accent) dark:bg-white/10"
 						>
 							{tag}

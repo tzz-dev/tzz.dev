@@ -112,7 +112,7 @@ export async function drawOgSvg(card: Card) {
 		[content, bar]
 	);
 
-	return satori(tree as never, { width: WIDTH, height: HEIGHT, fonts: f });
+	return satori(tree, { width: WIDTH, height: HEIGHT, fonts: f });
 }
 
 export async function renderOg(card: Card) {

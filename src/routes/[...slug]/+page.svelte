@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
+	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
@@ -8,7 +8,7 @@
 	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import PostItem from '#lib/components/PostItem.svelte';
 
-	let { data } = $props();
+	let { data }: PageProps = $props();
 
 	const fmt = $derived(new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long' }));
 </script>
@@ -40,7 +40,7 @@
 						{#each data.post.tags as tag (tag)}
 							<li>
 								<a
-									href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`) as Path)}
+									href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`))}
 									class="block rounded bg-black/5 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-white/10 dark:text-neutral-300"
 								>
 									{tag}

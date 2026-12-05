@@ -1,5 +1,4 @@
 <script lang="ts">
-	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { SITE_NAME } from '#lib/site.ts';
@@ -19,7 +18,7 @@
 		<p>© {year} {SITE_NAME}</p>
 		<div class="flex items-center gap-4">
 			<a
-				href={resolve(localizeHref('/rss.xml') as Path)}
+				href={resolve(localizeHref('/rss.xml'))}
 				class="transition-colors hover:text-(--ui-foreground)"
 			>
 				RSS
