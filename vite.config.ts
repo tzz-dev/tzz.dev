@@ -21,10 +21,54 @@ import { enhancedImages } from '@sveltejs/enhanced-img';
 import tailwindcss from '@tailwindcss/vite';
 import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { execFileSync } from 'node:child_process';
+import { readdirSync, statSync } from 'node:fs';
+
+const POSTS_DIR = 'src/content/posts';
+
+function git(...args: string[]) {
+	try {
+		return execFileSync('git', args, {
+			encoding: 'utf8',
+			stdio: ['ignore', 'pipe', 'ignore']
+		}).trim();
+	} catch {
+		return '';
+	}
+}
+
+/** Virtual module: per-post created (first commit) / updated (last commit) dates from git. */
+function postDates(): Plugin {
+	const id = 'virtual:post-dates';
+	return {
+		name: 'post-dates',
+		resolveId: (source) => (source === id ? '\0' + id : undefined),
+		load(resolved) {
+			if (resolved !== '\0' + id) return;
+			// A shallow clone (e.g. CI default) has no real history; its dates would all be wrong.
+			const useGit = git('rev-parse', '--is-shallow-repository') === 'false';
+			const dates: Record<string, { created?: string; updated?: string; mtime: string }> = {};
+			for (const name of readdirSync(POSTS_DIR).filter((n) => n.endsWith('.md'))) {
+				const file = `${POSTS_DIR}/${name}`;
+				const entry: (typeof dates)[string] = { mtime: statSync(file).mtime.toISOString() };
+				if (useGit) {
+					entry.created =
+						git('log', '--follow', '--diff-filter=A', '--format=%aI', '--', file)
+							.split('\n')
+							.pop() || undefined;
+					entry.updated = git('log', '-1', '--format=%aI', '--', file) || undefined;
+				}
+				dates[`/${file}`] = entry;
+			}
+			return `export default ${JSON.stringify(dates)};`;
+		}
+	};
+}
 
 export default defineConfig({
 	plugins: [
+		postDates(),
 		mdsvex({
 			extensions: ['.md', '.svx'],
 			heading_ids: true,

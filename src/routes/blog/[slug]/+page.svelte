@@ -30,6 +30,12 @@
 			<h1 class="text-3xl font-bold tracking-tight sm:text-4xl">{data.post.title}</h1>
 			<div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500">
 				<time datetime={data.post.date}>{fmt.format(new Date(data.post.date))}</time>
+				{#if data.post.updated}
+					<span>
+						· {m.post_updated()}
+						<time datetime={data.post.updated}>{fmt.format(new Date(data.post.updated))}</time>
+					</span>
+				{/if}
 				{#if data.post.tags?.length}
 					<ul class="flex gap-2">
 						{#each data.post.tags as tag (tag)}

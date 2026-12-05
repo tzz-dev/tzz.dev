@@ -28,9 +28,10 @@ export function GET() {
 	for (const locale of locales) {
 		for (const post of getPosts(locale)) {
 			const path = `/blog/${post.slug}`;
-			const entry = posts.get(path) ?? { path, locales: [], lastmod: post.date };
+			const entry = posts.get(path) ?? { path, locales: [], lastmod: post.updated ?? post.date };
 			entry.locales.push(locale);
-			if (post.date > (entry.lastmod ?? '')) entry.lastmod = post.date;
+			const last = post.updated ?? post.date;
+			if (last > (entry.lastmod ?? '')) entry.lastmod = last;
 			posts.set(path, entry);
 		}
 	}
