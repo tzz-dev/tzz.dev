@@ -23,7 +23,8 @@
 		MenuRadioItem,
 		MenuTrigger
 	} from '@ui-sdk/svelte/menu';
-	import { GITHUB_URL } from '#lib/site.ts';
+	import { GITHUB_URL, SITE_NAME } from '#lib/site.ts';
+	import Logo from '#lib/components/Logo.svelte';
 
 	const names = { en: 'English', ja: '日本語', 'zh-CN': '简体中文' } as const;
 
@@ -53,20 +54,29 @@
 
 <header class="sticky top-0 z-10 bg-(--canvas)">
 	<div class="site-container flex h-16 items-center justify-between">
-		<NavigationMenu aria-label={m.nav_main()}>
-			<NavigationMenuList>
-				{#each links as link (link.to)}
-					<NavigationMenuItem>
-						<NavigationMenuLink
-							href={resolve(localizeHref(link.to) as Path)}
-							current={link.current}
-						>
-							{link.label}
-						</NavigationMenuLink>
-					</NavigationMenuItem>
-				{/each}
-			</NavigationMenuList>
-		</NavigationMenu>
+		<div class="flex items-center gap-6">
+			<a
+				href={resolve(localizeHref('/') as Path)}
+				aria-label={SITE_NAME}
+				class="block size-[42px] text-(--ui-foreground)"
+			>
+				<Logo />
+			</a>
+			<NavigationMenu aria-label={m.nav_main()}>
+				<NavigationMenuList>
+					{#each links as link (link.to)}
+						<NavigationMenuItem>
+							<NavigationMenuLink
+								href={resolve(localizeHref(link.to) as Path)}
+								current={link.current}
+							>
+								{link.label}
+							</NavigationMenuLink>
+						</NavigationMenuItem>
+					{/each}
+				</NavigationMenuList>
+			</NavigationMenu>
+		</div>
 
 		<div class="flex items-center gap-4">
 			<Menu>
