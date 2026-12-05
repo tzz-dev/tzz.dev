@@ -4,6 +4,33 @@
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
 
+/* Dark mode: the choice (system / light / dark) lives on <html data-color-scheme>. ui-sdk and
+   --canvas use light-dark(), which follows the CSS color-scheme set here; Tailwind's dark:
+   variant follows the same attribute, and the OS preference while the choice is system. */
+@custom-variant dark {
+	&:where([data-color-scheme='dark'], [data-color-scheme='dark'] *) {
+		@slot;
+	}
+	@media (prefers-color-scheme: dark) {
+		&:where(
+			:root:not([data-color-scheme]),
+			[data-color-scheme='system'],
+			[data-color-scheme='system'] *,
+			:root:not([data-color-scheme]) *
+		) {
+			@slot;
+		}
+	}
+}
+
+:root[data-color-scheme='light'] {
+	color-scheme: light;
+}
+
+:root[data-color-scheme='dark'] {
+	color-scheme: dark;
+}
+
 /* Main navigation styled like the framework tabs on the ui-sdk home page: a square box
    with a 1px outline, small uppercase mono labels, and a solid inverted block for the
    current page. The language menu and GitHub button next to it are outlined square buttons. */
@@ -114,4 +141,34 @@ header [data-slot='menu-trigger']:hover {
 
 body {
 	background: var(--canvas);
+}
+
+/* Theme switcher in the footer, like the ui-sdk site: three 32px square icon buttons 4px
+   apart, muted until hovered, with a 1px outline around the one that is on. */
+.theme-toggle {
+	gap: 4px;
+	padding: 0;
+}
+
+.theme-toggle [data-slot='toggle'] {
+	width: 32px;
+	height: 32px;
+	margin: 0;
+	padding: 0;
+	justify-content: center;
+	border: 1px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	color: var(--ui-muted-foreground);
+	transition: color 150ms;
+}
+
+.theme-toggle [data-slot='toggle']:hover,
+.theme-toggle [data-slot='toggle'][data-pressed] {
+	color: var(--ui-foreground);
+}
+
+.theme-toggle [data-slot='toggle'][data-pressed] {
+	border-color: var(--ui-foreground);
+	background: transparent;
 }

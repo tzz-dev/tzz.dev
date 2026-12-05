@@ -6,5 +6,9 @@
 	"nav_language": "语言",
 	"home_latest": "最新文章",
 	"posts_empty": "暂无文章。",
-	"post_updated": "更新于"
+	"post_updated": "更新于",
+	"theme_label": "主题",
+	"theme_system": "跟随系统",
+	"theme_light": "浅色",
+	"theme_dark": "深色"
 }

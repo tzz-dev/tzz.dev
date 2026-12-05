@@ -6,5 +6,9 @@
 	"nav_language": "Language",
 	"home_latest": "Latest posts",
 	"posts_empty": "No posts yet.",
-	"post_updated": "Updated"
+	"post_updated": "Updated",
+	"theme_label": "Theme",
+	"theme_system": "System",
+	"theme_light": "Light",
+	"theme_dark": "Dark"
 }

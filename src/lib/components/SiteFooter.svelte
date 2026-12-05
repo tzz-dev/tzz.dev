@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { SITE_NAME } from '#lib/site.ts';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
 	const year = new Date().getFullYear();
 </script>
@@ -16,11 +17,14 @@
 		class="flex items-center justify-between gap-4 py-8 text-[13px] text-(--ui-muted-foreground)"
 	>
 		<p>© {year} {SITE_NAME}</p>
-		<a
-			href={resolve(localizeHref('/rss.xml') as Path)}
-			class="transition-colors hover:text-(--ui-foreground)"
-		>
-			RSS
-		</a>
+		<div class="flex items-center gap-4">
+			<a
+				href={resolve(localizeHref('/rss.xml') as Path)}
+				class="transition-colors hover:text-(--ui-foreground)"
+			>
+				RSS
+			</a>
+			<ThemeToggle />
+		</div>
 	</div>
 </footer>
