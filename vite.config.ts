@@ -162,6 +162,14 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
+			// Shiki gives every code block's <pre> tabindex="0" on purpose, so people without a mouse can
+			// focus a block and scroll long lines with the arrow keys. Svelte flags that on a <pre>.
+			onwarn: (warning, defaultHandler) => {
+				if (warning.code === 'a11y_no_noninteractive_tabindex' && warning.filename?.endsWith('.md'))
+					return;
+				defaultHandler(warning);
+			},
+
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
 			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
 			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
