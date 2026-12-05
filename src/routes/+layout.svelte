@@ -12,7 +12,7 @@
 		localizeHref,
 		locales
 	} from '#lib/paraglide/runtime.js';
-	import { ADSENSE_ID, GTM_ID, SITE_NAME, SITE_URL } from '#lib/site.ts';
+	import { ADSENSE_ID, GTM_ID, OG_IMAGE, SITE_NAME, SITE_URL, TWITTER_HANDLE } from '#lib/site.ts';
 	import BackToTop from '#lib/components/BackToTop.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
@@ -27,6 +27,22 @@
 	);
 	const href = (locale: string) => SITE_URL + localizeHref(path, { locale: locale as never });
 	const description = $derived(page.data.post?.description ?? m.site_description());
+
+	// Share card (Open Graph / Twitter): the title of whatever page this is.
+	const ogLocales = { ja: 'ja_JP', 'zh-CN': 'zh_CN', en: 'en_US' } as const;
+	const ogTitle = $derived(
+		page.data.post?.title ??
+			page.data.section?.name ??
+			page.data.tag?.name ??
+			(page.route.id === '/blog'
+				? m.nav_blog()
+				: page.route.id === '/tags'
+					? m.tags_title()
+					: SITE_NAME)
+	);
+	const post = $derived(page.data.post);
+	const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : SITE_URL + url);
+	const ogImage = $derived(absolute(post?.image ?? OG_IMAGE));
 </script>
 
 <svelte:head>
@@ -35,6 +51,35 @@
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<meta name="description" content={description} />
 	<link rel="canonical" href={href(getLocale())} />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:type" content={post ? 'article' : 'website'} />
+	<meta property="og:title" content={ogTitle} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={href(getLocale())} />
+	<meta property="og:locale" content={ogLocales[getLocale()]} />
+	{#each alternates.filter((l) => l !== getLocale()) as locale (locale)}
+		<meta property="og:locale:alternate" content={ogLocales[locale]} />
+	{/each}
+	<meta property="og:image" content={ogImage} />
+	{#if !post?.image}
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+	{/if}
+	<meta property="og:image:alt" content={SITE_NAME} />
+	{#if post}
+		<meta property="article:published_time" content={post.date} />
+		{#if post.updated}
+			<meta property="article:modified_time" content={post.updated} />
+		{/if}
+		{#each post.tags ?? [] as tag (tag)}
+			<meta property="article:tag" content={tag} />
+		{/each}
+	{/if}
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content={TWITTER_HANDLE} />
+	<meta name="twitter:title" content={ogTitle} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={ogImage} />
 	{#each alternates as locale (locale)}
 		<link rel="alternate" hreflang={locale} href={href(locale)} />
 	{/each}

@@ -6,6 +6,8 @@ type Meta = {
 	date?: string | Date;
 	updated?: string | Date;
 	description?: string;
+	/** Share-card image: a path under /static or an absolute URL. Defaults to the site card. */
+	image?: string;
 	tags?: string[];
 	draft?: boolean;
 };

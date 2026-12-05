@@ -1,5 +1,8 @@
 export const SITE_URL = 'https://tzz.dev';
 export const SITE_NAME = 'Tzz.Dev';
+/** Default share-card image (1200x630) and the X account that Twitter cards credit. */
+export const OG_IMAGE = '/og.png';
+export const TWITTER_HANDLE = '@tzz_dev';
 export const GITHUB_URL = 'https://github.com/tzz-dev/tzz.dev';
 /** Browser tab / search result title: `page | site`. */
 export const pageTitle = (title: string) => `${title} | ${SITE_NAME}`;
