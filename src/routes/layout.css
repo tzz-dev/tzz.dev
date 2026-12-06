@@ -45,8 +45,13 @@
 }
 
 [data-slot='navigation-menu-link']:not([data-slot='navigation-menu-content'] *) {
+	/* One fixed size for every button, whatever the language's label. */
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 80px;
 	height: 40px;
-	padding-inline: 12px;
+	padding-inline: 0;
 	border-radius: 0;
 	background: transparent;
 	color: var(--ui-muted-foreground);

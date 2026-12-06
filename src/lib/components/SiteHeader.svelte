@@ -52,8 +52,8 @@
 </script>
 
 <header class="sticky top-0 z-10 bg-(--canvas)">
-	<div class="site-container flex h-16 items-center justify-between">
-		<div class="flex items-center gap-6">
+	<div class="@container site-container flex h-16 items-center justify-between">
+		<div class="flex items-center">
 			<a
 				href={resolve(localizeHref('/'))}
 				aria-label={SITE_NAME}
@@ -61,7 +61,18 @@
 			>
 				<Logo />
 			</a>
-			<NavigationMenu aria-label={m.nav_main()}>
+			<!-- The nav's left edge lines up with the left edge of the page content (a 64rem column centred
+			     under this bar), which is 50cqw - 512px from the bar's left. The slogan fills the space
+			     between the logo and the nav, so it only shows when at least ~120px is left for it. -->
+			<p
+				class="ml-6 hidden w-[calc(50cqw_-_602px)] shrink-0 text-[13px] leading-snug text-(--ui-muted-foreground) @min-[1440px]:block"
+			>
+				{m.site_slogan()}
+			</p>
+			<NavigationMenu
+				aria-label={m.nav_main()}
+				class="ml-[max(1.5rem,calc(50cqw_-_554px))] @min-[1440px]:ml-6"
+			>
 				<NavigationMenuList>
 					{#each links as link (link.to)}
 						<NavigationMenuItem>

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
 	import { m } from '#lib/paraglide/messages.js';
+	import { resolve } from '$app/paths';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { SITE_NAME } from '#lib/site.ts';
 	import PostItem from '#lib/components/PostItem.svelte';
 
@@ -28,4 +30,9 @@
 			<li class="px-5 py-5 text-neutral-600 dark:text-neutral-400">{m.posts_empty()}</li>
 		{/each}
 	</ul>
+	<p class="mt-4 text-sm">
+		<a href={resolve(localizeHref('/blog'))} class="underline underline-offset-4">
+			{m.home_more()} →
+		</a>
+	</p>
 </main>
