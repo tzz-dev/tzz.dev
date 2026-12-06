@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { SITE_NAME } from '#lib/site.ts';
+	import PostHeatmap from '#lib/components/PostHeatmap.svelte';
 	import PostItem from '#lib/components/PostItem.svelte';
 
 	let { data }: PageProps = $props();
@@ -35,4 +36,13 @@
 			{m.home_more()} →
 		</a>
 	</p>
+
+	<h2
+		class="mt-12 text-sm font-semibold tracking-wide text-neutral-600 uppercase dark:text-neutral-400"
+	>
+		{m.home_activity()}
+	</h2>
+	<div class="mt-4">
+		<PostHeatmap dates={data.written} />
+	</div>
 </main>
