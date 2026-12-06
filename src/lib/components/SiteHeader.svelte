@@ -71,7 +71,7 @@
 			</p>
 			<NavigationMenu
 				aria-label={m.nav_main()}
-				class="ml-[max(1.5rem,calc(50cqw_-_554px))] @min-[1440px]:ml-6"
+				class="ml-[max(1rem,calc(50cqw_-_554px))] sm:ml-[max(1.5rem,calc(50cqw_-_554px))] @min-[1440px]:ml-6"
 			>
 				<NavigationMenuList>
 					{#each links as link (link.to)}
@@ -85,7 +85,7 @@
 			</NavigationMenu>
 		</div>
 
-		<div class="flex items-center gap-4">
+		<div class="flex items-center gap-2 sm:gap-4">
 			<Menu>
 				<MenuTrigger aria-label={m.nav_language()}>
 					{currentLocale ? names[currentLocale] : ''}
