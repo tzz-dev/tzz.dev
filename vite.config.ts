@@ -10,7 +10,6 @@ import { anchors } from '@mdsvex/plugin-anchors';
 import { figures } from '@mdsvex/plugin-figures';
 import { embeds } from '@mdsvex/plugin-embeds';
 import { diagram } from '@mdsvex/plugin-diagram';
-import { code_blocks } from '@mdsvex/plugin-code-blocks';
 import { emoji } from '@mdsvex/plugin-emoji';
 import { tabs } from '@mdsvex/plugin-tabs';
 import { steps } from '@mdsvex/plugin-steps';
@@ -27,6 +26,13 @@ import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 
 const POSTS_DIR = 'src/content/posts';
+
+// The copy button of a code block, as @mdsvex/plugin-code-blocks makes it, but with texts in the
+// reader's language: it points the `pre` element at our own component instead of the plugin's.
+const codeBlocks = {
+	name: 'code_blocks',
+	components: { specifier: '#lib/markdown/components.ts', names: ['pre'] }
+};
 
 function git(...args: string[]) {
 	try {
@@ -142,7 +148,7 @@ export default defineConfig({
 				steps(),
 				tabs(),
 				emoji(),
-				code_blocks(),
+				codeBlocks,
 				diagram(),
 				embeds(),
 				figures(),

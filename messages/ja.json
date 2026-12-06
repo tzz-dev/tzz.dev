@@ -17,5 +17,8 @@
 	"back_to_top": "ページの先頭へ",
 	"error_title": "ページが見つかりません",
 	"error_description": "お探しのページは存在しないか、移動した可能性があります。",
-	"error_home": "ホームへ戻る"
+	"error_home": "ホームへ戻る",
+	"code_copy": "コードをコピー",
+	"code_copied": "コピーしました",
+	"code_copy_failed": "コピーできませんでした"
 }

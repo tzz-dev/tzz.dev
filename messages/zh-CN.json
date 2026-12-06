@@ -17,5 +17,8 @@
 	"back_to_top": "回到顶部",
 	"error_title": "页面不存在",
 	"error_description": "你要找的页面不存在，或者已经被移动。",
-	"error_home": "返回首页"
+	"error_home": "返回首页",
+	"code_copy": "复制代码",
+	"code_copied": "已复制",
+	"code_copy_failed": "复制失败"
 }
