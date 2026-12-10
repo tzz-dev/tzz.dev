@@ -378,9 +378,12 @@
 		font-weight: 900;
 		margin: 0 0 22px;
 		letter-spacing: 0.01em;
+		/* Break between phrases, not in the middle of a word (where supported). */
+		word-break: auto-phrase;
 	}
 	.hero h1 .hl {
 		color: var(--accent);
+		white-space: nowrap;
 	}
 	.hero p.lead {
 		color: var(--ink-2);

@@ -50,6 +50,7 @@
 
 		<section class="block" aria-labelledby="pf-now">
 			<h2 class="sec" id="pf-now" style="margin-top:0;">{c.profile.nowTitle}</h2>
+			<p class="sec-lead">{c.profile.nowLead}</p>
 			<div class="now-list">
 				{#each c.projects as project (project.id)}
 					<div class="now-item">
