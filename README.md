@@ -1,6 +1,6 @@
 # tzz.dev
 
-個人ブログ [tzz.dev](https://tzz.dev) のソースです。日本語・中文・English の 3 言語で、日本語がデフォルトです。
+フルスタックエンジニア Tzz の個人サイト [tzz.dev](https://tzz.dev) のソースです。紹介ページ (ホーム・プロジェクト・プロフィール・お問い合わせ) とブログで構成されています。日本語・中文・English の 3 言語に対応し、日本語がデフォルトです。
 
 SvelteKit 3 (Svelte 5) · Tailwind CSS 4 · [ui-sdk](https://ui-sdk.dev) · mdsvex · Paraglide · Shiki · Vercel
 
@@ -15,6 +15,10 @@ pnpm check        # 型チェック
 pnpm lint         # Prettier + ESLint
 pnpm build        # 本番ビルド (全ページをプリレンダリング)
 ```
+
+## 紹介ページ
+
+ホーム・プロジェクト・プロフィール・お問い合わせの文言は `src/lib/content.ts` にあります。お問い合わせフォームは Resend でメールを送ります。環境変数は `src/env.ts` を参照してください。
 
 ## 記事の書き方
 
@@ -49,7 +53,7 @@ draft: true # 任意。本番ビルドでは非公開
 
 - 言語は URL で決まります: `/` (ja)、`/zh`、`/en`。設定は `vite.config.ts` の Paraglide プラグインにあります。
 - UI の文言は `messages/{ja,zh-CN,en}.json` にあります。
-- フォントはシステムフォントのみです (`src/routes/layout.css`)。ウェブフォントの読み込みによるレイアウトシフトを避けるため、言語ごとのフォント指定だけにしています。
+- フォントは `src/routes/layout.css` で言語ごとに指定しています。日本語のページだけ Google Fonts を読み込みます。
 
 ## 計測と広告
 
