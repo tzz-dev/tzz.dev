@@ -27,14 +27,14 @@
 					<h1>{c.hero.title}<span class="hl">{c.hero.highlight}</span>{c.hero.suffix}</h1>
 					<p class="lead">{c.hero.lead}</p>
 					<div class="hero-actions">
-						<LinkButton href={resolve(localizeHref('/projects'))} variant="solid">
-							{c.hero.projects} <span aria-hidden="true">→</span>
+						<LinkButton href={resolve(localizeHref('/projects'))} variant="outline">
+							{c.hero.projects}
 						</LinkButton>
 						<LinkButton href={resolve(localizeHref('/profile'))} variant="outline">
 							{c.hero.profile}
 						</LinkButton>
-						<LinkButton href={resolve(localizeHref('/contact'))} variant="outline">
-							{c.hero.contact}
+						<LinkButton href={resolve(localizeHref('/contact'))} variant="solid">
+							{c.hero.contact} <span aria-hidden="true">→</span>
 						</LinkButton>
 					</div>
 				</div>
