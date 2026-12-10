@@ -117,7 +117,7 @@
 				</Field>
 				<Field name="consent" class="consent-field">
 					<Checkbox required>
-						<CheckboxIndicator aria-hidden="true">✓</CheckboxIndicator>
+						<CheckboxIndicator aria-hidden="true" />
 					</Checkbox>
 					<FieldLabel>
 						<strong>{p.consentTitle}</strong><span class="req">{p.required}</span><br
