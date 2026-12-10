@@ -91,6 +91,8 @@ export type ContactPage = {
 	privacyTitle: string;
 	privacyText: string;
 	submit: string;
+	sending: string;
+	sendError: string;
 	doneTitle: string;
 	doneText: string;
 	back: string;
@@ -199,6 +201,8 @@ const ja: Content = {
 		privacyText:
 			'入力された情報は、連絡への対応のためにのみ使用します。法令に基づく場合を除き、本人の同意なく第三者へ提供しません。',
 		submit: '送信する',
+		sending: '送信中…',
+		sendError: '送信できませんでした。時間をおいて、もう一度お試しください。',
 		doneTitle: '送信ありがとうございました。',
 		doneText: '内容を確認のうえ、必要に応じて返信します。',
 		back: 'フォームに戻る'

@@ -19,19 +19,49 @@
 	const p = $derived(c.contactPage);
 	const lang = $derived(data.fallback ? 'ja' : undefined);
 
-	// UI only for now: the form is validated in the page (by ui-sdk) and shows the completion
-	// state. Nothing is sent or stored (as in the prototype).
 	let done = $state(false);
+	let sending = $state(false);
+	let failed = $state(false);
 	let form = $state<HTMLFormElement>();
 	let formKey = $state(0);
 
-	function submit(event: SubmitEvent) {
+	// ui-sdk checks the required fields before this runs.
+	async function submit(event: SubmitEvent) {
 		event.preventDefault();
-		done = true;
+		if (!form || sending) return;
+		const data = new FormData(form);
+		const value = (key: string) => {
+			const entry = data.get(key);
+			return typeof entry === 'string' ? entry : '';
+		};
+		sending = true;
+		failed = false;
+		try {
+			const response = await fetch('/api/contact', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({
+					name: value('name'),
+					company: value('company'),
+					email: value('email'),
+					topic: value('topic'),
+					message: value('message'),
+					consent: data.has('consent'),
+					website: value('website')
+				})
+			});
+			if (response.ok) done = true;
+			else failed = true;
+		} catch {
+			failed = true;
+		} finally {
+			sending = false;
+		}
 	}
 
 	function back() {
 		done = false;
+		failed = false;
 		formKey += 1;
 	}
 </script>
@@ -95,12 +125,25 @@
 					</FieldLabel>
 					<FieldError match="valueMissing">{p.errors.consent}</FieldError>
 				</Field>
+				<input
+					class="hp"
+					type="text"
+					name="website"
+					tabindex="-1"
+					autocomplete="off"
+					aria-hidden="true"
+				/>
 				<div class="privacy-note">
 					<strong>{p.privacyTitle}</strong>
 					{p.privacyText}
 				</div>
 				<div class="form-actions">
-					<Button type="submit" class="pill" data-variant="solid">{p.submit}</Button>
+					<Button type="submit" class="pill" data-variant="solid" disabled={sending}>
+						{sending ? p.sending : p.submit}
+					</Button>
+					{#if failed}
+						<p class="send-error" role="alert">{p.sendError}</p>
+					{/if}
 				</div>
 			</form>
 		{/key}

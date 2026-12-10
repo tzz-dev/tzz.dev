@@ -517,3 +517,19 @@ nav.main [data-slot='navigation-menu-link'][aria-current='page'] {
 	grid-column: 2;
 	margin-top: 6px;
 }
+
+/* The contact form's trap field for bots: off screen, never reached by keyboard. */
+.hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.send-error {
+	margin-top: 12px;
+	color: var(--accent-deep);
+	font-size: 14px;
+	font-weight: 700;
+}
