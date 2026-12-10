@@ -12,7 +12,7 @@
 		aria-label={m.back_to_top()}
 		title={m.back_to_top()}
 		onclick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-		class="fixed right-4 bottom-4 z-10 inline-flex size-10 items-center justify-center border border-(--ui-foreground) bg-(--canvas) text-(--ui-foreground) transition-colors outline-none hover:bg-(--ui-muted) focus-visible:ring-3 focus-visible:ring-[color-mix(in_oklab,var(--ui-foreground)_30%,transparent)] sm:right-6 sm:bottom-6"
+		class="fixed right-4 bottom-4 z-10 inline-flex size-10 items-center justify-center rounded-none border border-(--line-strong) bg-(--bg-elev) text-(--ink) transition-colors hover:border-(--ink) sm:right-6 sm:bottom-6"
 	>
 		<svg
 			viewBox="0 0 24 24"

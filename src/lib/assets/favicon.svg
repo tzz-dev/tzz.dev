@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <style>.bg{fill:#101010}.fg{stroke:#f6f5ef}@media (prefers-color-scheme:dark){.bg{fill:#f6f5ef}.fg{stroke:#101010}}</style>
+  <style>.bg{fill:#1c1917}.fg{stroke:#fafaf9}@media (prefers-color-scheme:dark){.bg{fill:#fafaf9}.fg{stroke:#1c1917}}</style>
   <rect class="bg" width="32" height="32"/>
-  <path class="fg" d="M8 9.5h16L8 22.5h11" stroke-width="2.5"/>
-  <rect x="21" y="19" width="5" height="5" fill="#e94f2e"/>
+  <path class="fg" d="M7.5 9.5h17M16 9.5V23.5" stroke-width="3.2" stroke-linejoin="miter"/>
+  <path d="M32 20.5V32H20.5z" fill="#c2410c"/>
 </svg>

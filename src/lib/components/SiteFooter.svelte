@@ -1,31 +1,52 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { localizeHref } from '#lib/paraglide/runtime.js';
-	import { SITE_NAME } from '#lib/site.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
+	import { contentFor } from '#lib/content.ts';
+	import { PROFILE_GITHUB_URL, TWITTER_URL } from '#lib/site.ts';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
-	const year = new Date().getFullYear();
+	const c = $derived(contentFor(getLocale()));
+	const sitePages = $derived([
+		{ label: m.nav_projects(), to: '/projects' },
+		{ label: m.nav_profile(), to: '/profile' },
+		{ label: m.nav_blog(), to: '/blog' },
+		{ label: m.nav_contact(), to: '/contact' }
+	]);
 </script>
 
-<footer>
-	<!-- The line spans the page like the one under the header; the content sits in the centred column. -->
-	<div class="site-container" aria-hidden="true">
-		<div class="h-px bg-[color-mix(in_oklab,var(--ui-foreground)_30%,var(--canvas))]"></div>
-	</div>
-	<div
-		class="site-content flex items-center justify-between gap-4 py-4 text-[13px] text-(--ui-muted-foreground)"
-	>
-		<p>© {year} {SITE_NAME}</p>
-		<div class="flex items-center gap-4">
-			<!-- The feed is a file, not a page: reload so the client router doesn't look for a route and show a 404. -->
-			<a
-				href={resolve(localizeHref('/rss.xml'))}
-				data-sveltekit-reload
-				class="transition-colors hover:text-(--ui-foreground)"
-			>
-				RSS
-			</a>
+<footer class="site">
+	<div class="wrap">
+		<div class="footer-in">
+			<div class="footer-brand" lang={c.fallback ? 'ja' : undefined}>
+				<strong>{c.content.name}</strong>
+				<p class="role">{c.content.hero.role}</p>
+				<p class="motto">{c.content.footer.motto}</p>
+			</div>
+			<div>
+				<h4>{m.footer_site()}</h4>
+				<ul>
+					{#each sitePages as page (page.to)}
+						<li><a href={resolve(localizeHref(page.to))}>{page.label}</a></li>
+					{/each}
+				</ul>
+			</div>
+			<div>
+				<h4>{m.footer_links()}</h4>
+				<ul>
+					<!-- eslint-disable svelte/no-navigation-without-resolve -- external links -->
+					<li><a href={PROFILE_GITHUB_URL} target="_blank" rel="noopener">GitHub</a></li>
+					<li><a href={TWITTER_URL} target="_blank" rel="noopener">X</a></li>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+					<!-- The feed is a file, not a page: reload so the client router doesn't look for a route. -->
+					<li><a href={resolve(localizeHref('/rss.xml'))} data-sveltekit-reload>RSS</a></li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p class="copy" lang={c.fallback ? 'ja' : undefined}>{c.content.footer.copy}</p>
 			<ThemeToggle />
+			<p class="old serif">{m.site_slogan()}</p>
 		</div>
 	</div>
 </footer>

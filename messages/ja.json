@@ -2,6 +2,10 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"nav_home": "ホーム",
 	"nav_blog": "ブログ",
+	"nav_projects": "プロジェクト",
+	"nav_contact": "連絡先",
+	"nav_contact_cta": "連絡する",
+	"nav_profile": "プロフィール",
 	"nav_main": "メイン",
 	"nav_language": "言語",
 	"home_latest": "最新の記事",
@@ -16,7 +20,7 @@
 	"theme_system": "システム",
 	"theme_light": "ライト",
 	"theme_dark": "ダーク",
-	"site_description": "日々の開発メモ、たまにはプライベートのことも。",
+	"site_description": "プロダクトエンジニア、Tzzの公開ワークベンチ。OpenTel、AnyDrop、BitNaviなど、日本市場向けWebプロダクトの企画・開発と検証過程を公開しています。",
 	"site_slogan": "故きを温ねて新しきを知る",
 	"post_reading_time": "この記事を読むのに必要な時間は約{minutes}分です。",
 	"tags_title": "タグ",
@@ -26,5 +30,10 @@
 	"error_home": "ホームへ戻る",
 	"code_copy": "コードをコピー",
 	"code_copied": "コピーしました",
-	"code_copy_failed": "コピーできませんでした"
+	"code_copy_failed": "コピーできませんでした",
+	"blog_all_posts": "すべての記事",
+	"nav_menu_open": "メニューを開く",
+	"nav_menu_close": "メニューを閉じる",
+	"footer_site": "サイト",
+	"footer_links": "リンク"
 }

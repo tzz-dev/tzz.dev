@@ -16,3 +16,7 @@ export const GTM_ID = 'GTM-M4V8KQPK';
 /** Absolute URL of an unlocalized path in a language, without the trailing slash (`/zh/` is redirected to `/zh`). */
 export const urlFor = (path: string, locale: Locale) =>
 	SITE_URL + localizeHref(path, { locale }).replace(/(.)\/$/, '$1');
+/** The personal GitHub account (the repository above lives under an organisation). */
+export const PROFILE_GITHUB_URL = 'https://github.com/tzz-dev';
+/** Document title of the introduction pages: `page｜name`. */
+export const introTitle = (title: string, name: string) => `${title}｜${name}`;

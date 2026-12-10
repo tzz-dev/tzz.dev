@@ -16,11 +16,11 @@
 <main class="site-content py-8">
 	<a
 		href={resolve(localizeHref('/tags'))}
-		class="text-sm text-(--ui-muted-foreground) underline-offset-2 hover:text-(--ui-foreground) hover:underline"
+		class="text-sm text-(--ink-2) underline-offset-2 hover:text-(--ink) hover:underline"
 	>
 		← {m.tags_title()}
 	</a>
-	<h1 class="mt-6 text-3xl leading-snug font-bold sm:text-4xl">{data.tag.name}</h1>
+	<h1 class="page-title !mt-0 mt-6">{data.tag.name}</h1>
 
 	<ul class="mt-8 post-list">
 		{#each data.posts as post (post.slug)}

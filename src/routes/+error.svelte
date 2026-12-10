@@ -11,15 +11,15 @@
 </svelte:head>
 
 <main class="site-content py-16">
-	<p class="text-sm font-semibold tracking-wide text-(--accent)">{page.status}</p>
-	<h1 class="mt-2 text-3xl leading-snug font-bold sm:text-4xl">
+	<p class="kicker">{page.status}</p>
+	<h1 class="page-title mt-2">
 		{page.status === 404 ? m.error_title() : page.error?.message}
 	</h1>
 	{#if page.status === 404}
-		<p class="mt-4 text-neutral-600 dark:text-neutral-400">{m.error_description()}</p>
+		<p class="mt-4 text-(--ink-2)">{m.error_description()}</p>
 	{/if}
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-	<a href={localizeHref('/')} class="mt-8 inline-block underline hover:text-(--accent)">
+	<a href={localizeHref('/')} class="btn btn-ghost mt-8">
 		{m.error_home()}
 	</a>
 </main>

@@ -24,10 +24,8 @@
 
 		<article class="mt-6">
 			<header class="mb-8 border-b border-neutral-200 pb-6 dark:border-neutral-800">
-				<h1 class="text-3xl leading-snug font-bold sm:text-4xl">{data.post.title}</h1>
-				<div
-					class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400"
-				>
+				<h1 class="page-title !mt-0">{data.post.title}</h1>
+				<div class="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-(--ink-2)">
 					<time datetime={data.post.date}>{fmt.format(new Date(data.post.date))}</time>
 					{#if data.post.updated}
 						<span>
@@ -43,7 +41,7 @@
 							<li>
 								<a
 									href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`))}
-									class="block rounded bg-black/5 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-white/10 dark:text-neutral-300"
+									class="tag block"
 								>
 									{tag}
 								</a>
@@ -52,14 +50,14 @@
 					</ul>
 				{/if}
 				{#if data.post.description}
-					<p class="mt-4 text-lg text-neutral-600 dark:text-neutral-300">
+					<p class="mt-4 text-lg text-(--ink-2)">
 						{data.post.description}
 					</p>
 				{/if}
 			</header>
 
 			<div
-				class="prose max-w-none prose-neutral dark:prose-invert prose-h2:mt-12 prose-h2:border-t prose-h2:border-neutral-200 prose-h2:pt-6 dark:prose-h2:border-neutral-800 prose-blockquote:not-italic prose-em:font-semibold prose-em:not-italic prose-code:bg-black/5 prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-white/10 prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
+				class="prose max-w-none prose-h2:mt-12 prose-h2:border-t prose-h2:border-(--line) prose-h2:pt-6 prose-h2:font-black prose-blockquote:not-italic prose-em:font-semibold prose-em:not-italic prose-code:rounded-none prose-code:bg-(--bg-sunk) prose-code:px-1 prose-code:py-0.5 prose-code:before:content-none prose-code:after:content-none prose-pre:prose-code:bg-transparent prose-pre:prose-code:p-0"
 			>
 				<Post />
 			</div>
@@ -67,7 +65,7 @@
 	{:else}
 		<Breadcrumb sections={data.sections} currentIsLast />
 
-		<h1 class="mt-6 text-3xl leading-snug font-bold sm:text-4xl">{data.section.name}</h1>
+		<h1 class="page-title !mt-0 mt-6">{data.section.name}</h1>
 		<ul class="mt-8 post-list">
 			{#each data.section.posts as post (post.slug)}
 				<li class="px-5 py-5">

@@ -17,6 +17,9 @@ type Entry = {
 export function GET() {
 	const entries: Entry[] = [
 		{ path: '/', locales: [...locales] },
+		{ path: '/projects', locales: [...locales] },
+		{ path: '/profile', locales: [...locales] },
+		{ path: '/contact', locales: [...locales] },
 		{ path: '/blog', locales: [...locales] },
 		{ path: '/tags', locales: [...locales] }
 	];

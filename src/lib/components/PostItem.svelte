@@ -23,7 +23,7 @@
 <!-- The title link stretches over the whole item (after:inset-0) so the item is one click target;
      the tag links sit above it (z-1, below the sticky header), as links cannot be nested. -->
 <div class="group relative">
-	<svelte:element this={heading} class="text-xl font-semibold group-hover:text-(--accent)">
+	<svelte:element this={heading} class="text-xl font-semibold group-hover:text-(--accent-deep)">
 		<a
 			href={resolve(localizeHref(`/${post.slug}`))}
 			class="no-underline group-hover:underline after:absolute after:inset-0"
@@ -31,9 +31,7 @@
 			{post.title}
 		</a>
 	</svelte:element>
-	<div
-		class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400"
-	>
+	<div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-(--ink-2)">
 		<time datetime={post.date}>{fmt.format(new Date(post.date))}</time>
 		{#if post.tags?.length}
 			<ul class="flex flex-wrap gap-2">
@@ -41,7 +39,7 @@
 					<li>
 						<a
 							href={resolve(localizeHref(`/tags/${encodeURIComponent(tagSlug(tag))}`))}
-							class="relative z-1 block rounded bg-black/5 px-2 py-0.5 text-neutral-600 no-underline hover:text-(--accent) dark:bg-white/10 dark:text-neutral-400"
+							class="tag relative z-1"
 						>
 							{tag}
 						</a>
@@ -51,6 +49,6 @@
 		{/if}
 	</div>
 	{#if post.description}
-		<p class="mt-2 text-neutral-600 dark:text-neutral-300">{post.description}</p>
+		<p class="mt-2 text-(--ink-2)">{post.description}</p>
 	{/if}
 </div>

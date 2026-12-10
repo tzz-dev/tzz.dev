@@ -12,10 +12,10 @@
 
 	let { sections, currentIsLast = false }: Props = $props();
 
-	const link = 'underline-offset-2 hover:text-(--ui-foreground) hover:underline';
+	const link = 'underline-offset-2 hover:text-(--ink) hover:underline';
 </script>
 
-<nav aria-label="Breadcrumb" class="text-sm text-(--ui-muted-foreground)">
+<nav aria-label="Breadcrumb" class="text-sm text-(--ink-2)">
 	<ol class="flex flex-wrap items-center gap-x-2">
 		<li>
 			<a href={resolve(localizeHref('/blog'))} class={link}>{m.nav_blog()}</a>
@@ -24,7 +24,7 @@
 			<li aria-hidden="true">/</li>
 			<li>
 				{#if currentIsLast && i === sections.length - 1}
-					<span aria-current="page" class="text-(--ui-foreground)">{section.name}</span>
+					<span aria-current="page" class="text-(--ink)">{section.name}</span>
 				{:else}
 					<a href={resolve(localizeHref(`/${section.path}`))} class={link}>
 						{section.name}

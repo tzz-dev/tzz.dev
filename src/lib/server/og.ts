@@ -28,10 +28,12 @@ function loadFonts() {
 	return fonts;
 }
 
+// Share-card colours are Tailwind's: stone-900, stone-500, stone-50 and orange-700 (the same as
+// the site's palette; satori can't read CSS variables, so the hex values are written out).
 const logo =
 	'data:image/svg+xml;base64,' +
 	Buffer.from(
-		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect x=".5" y=".5" width="31" height="31" stroke="#101010"/><path d="M8 9.5h16L8 22.5h11" stroke="#101010" stroke-width="2.5"/><rect x="21" y="19" width="5" height="5" fill="#e94f2e"/></svg>`
+		`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" fill="#1c1917"/><path d="M7.5 9.5h17M16 9.5V23.5" stroke="#fafaf9" stroke-width="3.2" stroke-linejoin="miter"/><path d="M32 20.5V32H20.5z" fill="#c2410c"/></svg>`
 	).toString('base64');
 
 type El = {
@@ -87,7 +89,7 @@ export async function drawOgSvg(card: Card) {
 				},
 				card.title
 			),
-			h('div', { display: 'flex', fontSize: 28, color: '#6b6b66' }, card.meta || ' ')
+			h('div', { display: 'flex', fontSize: 28, color: '#78716c' }, card.meta || ' ')
 		]
 	);
 	const bar = h('div', {
@@ -96,7 +98,7 @@ export async function drawOgSvg(card: Card) {
 		bottom: 0,
 		width: WIDTH,
 		height: 14,
-		background: '#e94f2e'
+		background: '#c2410c'
 	});
 	const tree = h(
 		'div',
@@ -105,8 +107,8 @@ export async function drawOgSvg(card: Card) {
 			display: 'flex',
 			width: WIDTH,
 			height: HEIGHT,
-			background: '#f6f5ef',
-			color: '#101010',
+			background: '#fafaf9',
+			color: '#1c1917',
 			fontFamily: family
 		},
 		[content, bar]

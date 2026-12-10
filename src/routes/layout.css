@@ -3,6 +3,7 @@
 @import '@ui-sdk/core/web.css' layer(components);
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+@import './prototype.css';
 
 /* Dark mode: the choice (system / light / dark) lives on <html data-color-scheme>. ui-sdk and
    --canvas use light-dark(), which follows the CSS color-scheme set here; Tailwind's dark:
@@ -31,101 +32,44 @@
 	color-scheme: dark;
 }
 
-/* Main navigation styled like the framework tabs on the ui-sdk home page: a square box
-   with a 1px outline, small uppercase mono labels, and a solid inverted block for the
-   current page. The language menu and GitHub button next to it are outlined square buttons. */
-[data-slot='navigation-menu']:not([data-nested]) {
-	border: 1px solid var(--ui-foreground);
-	border-radius: var(--ui-radius);
-	background: var(--ui-background);
+/* Aliases for the names the blog and article components use, and the ui-sdk palette. */
+:root {
+	--canvas: var(--bg);
+	--accent-ink: var(--accent-ink-on);
+
+	/* The ui-sdk components (language menu, theme toggle) take the same palette and round corners. */
+	--ui-background: var(--bg-elev);
+	--ui-foreground: var(--ink);
+	--ui-muted: var(--bg-sunk);
+	--ui-muted-foreground: var(--ink-2);
+	--ui-border: var(--line);
+	--ui-input: var(--line-strong);
+	--ui-radius: 0;
+	--ui-primary: var(--accent);
+	--ui-primary-foreground: var(--accent-ink-on);
+	--ui-destructive: var(--accent-deep);
+	--ui-ring: color-mix(in srgb, var(--accent) 30%, transparent);
+	--ui-font-sans: var(--font-sans);
+	--ui-font-mono:
+		ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Sans', Meiryo, 'Yu Gothic';
 }
 
-[data-slot='navigation-menu-list'] {
-	gap: 0;
+/* Fonts: Noto Sans JP is loaded for Japanese (see +layout.svelte); the other languages use the
+   system's. */
+@theme {
+	--font-sans:
+		'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, sans-serif;
 }
 
-[data-slot='navigation-menu-link']:not([data-slot='navigation-menu-content'] *) {
-	/* One fixed size for every button, whatever the language's label. */
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 48px;
-	height: 40px;
-	padding-inline: 0;
-	border-radius: 0;
-	background: transparent;
-	color: var(--ui-muted-foreground);
-	font-family: var(--ui-font-mono);
-	font-size: 11px;
-	font-weight: 400;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-	transition: color 150ms;
+:root:lang(zh-CN) {
+	--font-sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
 }
 
-@media (width >= 40rem) {
-	[data-slot='navigation-menu-link']:not([data-slot='navigation-menu-content'] *) {
-		width: 80px;
-	}
+:root:lang(en) {
+	--font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-[data-slot='navigation-menu-link']:not([data-current]):hover {
-	background: transparent;
-	color: var(--ui-foreground);
-}
-
-[data-slot='navigation-menu-link']:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: -2px;
-}
-
-[data-slot='navigation-menu-link'][data-current] {
-	background: var(--accent-strong);
-	color: #fff;
-}
-
-header [data-slot='menu-trigger'] {
-	height: 32px;
-	padding-inline: 12px;
-	border: 1px solid var(--ui-foreground);
-	border-radius: var(--ui-radius);
-	background: transparent;
-	color: var(--ui-foreground);
-	font-size: 14px;
-	font-weight: 400;
-	transition: background-color 150ms;
-}
-
-header [data-slot='menu-trigger']:hover {
-	background: var(--ui-muted);
-}
-
-/* Menu popup and items like the ui-sdk Menu docs example: a square outlined popup, a black
-   outline around the highlighted item, and a small filled square for the checked radio item. */
-[data-slot='menu-content'] {
-	border: 1px solid var(--ui-input);
-	border-radius: var(--ui-radius);
-}
-
-[data-slot='menu-radio-item'] {
-	min-height: 33px;
-}
-
-:is([data-slot='menu-item'], [data-slot='menu-radio-item'])[data-highlighted] {
-	background: var(--ui-muted);
-	box-shadow: inset 0 0 0 1px var(--ui-foreground);
-}
-
-[data-slot='menu-radio-item'] [data-slot='menu-item-indicator']:not(:has(svg))::before {
-	width: 6px;
-	height: 6px;
-	margin: 5px;
-	background: var(--accent);
-	mask: none;
-}
-
-/* Page container matching the ui-sdk site: full width up to 1920px, with side padding
-   that grows at the sm (40rem) and lg (64rem) breakpoints. */
+/* Page container: the header, footer and pages share one centred column. */
 @utility site-container {
 	width: 100%;
 	max-width: 1920px;
@@ -141,79 +85,69 @@ header [data-slot='menu-trigger']:hover {
 	}
 }
 
-/* The reading column of a page, centred under the full-width header and footer: 64rem of
-   content plus the same side padding as site-container. */
+/* The reading column of a page: the prototype's .wrap (1060px with 24px sides). */
 @utility site-content {
 	width: 100%;
-	max-width: calc(64rem + var(--spacing) * 12);
+	max-width: 1060px;
 	margin-inline: auto;
-	padding-inline: calc(var(--spacing) * 6);
-
-	@media (width >= 40rem) {
-		max-width: calc(64rem + var(--spacing) * 16);
-		padding-inline: calc(var(--spacing) * 8);
-	}
+	padding-inline: 24px;
 }
 
-/* A list of posts in a square 1px frame, rows separated by the same line (the line under the header). */
+/* A list of posts in one rounded frame, rows separated by a line. */
 @utility post-list {
-	--line: color-mix(in oklab, var(--ui-foreground) 30%, var(--canvas));
+	overflow: hidden;
 	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--bg-elev);
 
 	& > li + li {
 		border-top: 1px solid var(--line);
 	}
 }
 
-/* Page background (the ui-sdk site's "canvas"). Popups and controls keep --ui-background. */
-:root {
-	--canvas: light-dark(#f6f5ef, #101010);
-	/* Accent colors of the shusshin-saisoku site: --accent for lines, marks and focus rings,
-	   --accent-strong for fills that carry white text (about 4.7:1 contrast). */
-	--accent: #e94f2e;
-	--accent-strong: #cf3e20;
+@layer components {
+	/* A framed box for the blog pages (the heatmap). */
+	.panel {
+		border: 1px solid var(--line);
+		border-radius: 0;
+		background: var(--bg-elev);
+	}
 
-	/* The ui-sdk components follow the same stack as the page (Tailwind's --font-sans, set below). */
-	--ui-font-sans: var(--font-sans);
-	--ui-font-mono:
-		ui-monospace, 'SF Mono', Menlo, Consolas, monospace, 'Hiragino Sans', Meiryo, 'Yu Gothic';
+	.tag {
+		display: block;
+		padding: 2px 10px;
+		border-radius: 0;
+		background: var(--bg-sunk);
+		color: var(--ink-2);
+		font-size: 13px;
+		line-height: 1.7;
+		text-decoration: none;
+	}
+
+	a.tag:hover {
+		color: var(--accent-deep);
+	}
 }
 
-/* System fonts only, per language, like VitePress: a web font swapping in moved the text and gave a
-   layout shift of 0.5 on a phone. 'Noto Sans JP' / 'Noto Sans CJK ...' are used when installed. */
-@theme {
-	--font-sans:
-		'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', Meiryo, 'Noto Sans JP',
-		'Noto Sans CJK JP', sans-serif;
+/* Article text takes the same palette. */
+.prose {
+	--tw-prose-body: var(--ink-2);
+	--tw-prose-headings: var(--ink);
+	--tw-prose-lead: var(--ink-2);
+	--tw-prose-links: var(--accent-deep);
+	--tw-prose-bold: var(--ink);
+	--tw-prose-counters: var(--ink-3);
+	--tw-prose-bullets: var(--accent);
+	--tw-prose-hr: var(--line);
+	--tw-prose-quotes: var(--ink);
+	--tw-prose-quote-borders: var(--accent);
+	--tw-prose-captions: var(--ink-3);
+	--tw-prose-code: var(--ink);
+	--tw-prose-th-borders: var(--line-strong);
+	--tw-prose-td-borders: var(--line);
 }
 
-:root:lang(zh-CN) {
-	--font-sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', sans-serif;
-}
-
-:root:lang(en) {
-	--font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* Strict kinsoku (no line starting with a closing mark or small kana) for CJK text. */
-:lang(ja) :is(h1, h2, h3, h4, h5, h6, li, p),
-:lang(zh) :is(h1, h2, h3, h4, h5, h6, li, p) {
-	line-break: strict;
-}
-
-body {
-	background: var(--canvas);
-	/* Break lines between Japanese phrases, and space CJK against Latin text. */
-	word-break: auto-phrase;
-	text-autospace: normal;
-	text-spacing-trim: normal;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
-	font-synthesis: none;
-}
-
-/* Theme switcher in the footer, like the ui-sdk site: three 32px square icon buttons 4px
-   apart, muted until hovered, with a 1px outline around the one that is on. */
+/* Theme switcher in the footer: three round 32px icon buttons, the chosen one outlined. */
 .theme-toggle {
 	gap: 4px;
 	padding: 0;
@@ -228,17 +162,17 @@ body {
 	border: 1px solid transparent;
 	border-radius: 0;
 	background: transparent;
-	color: var(--ui-muted-foreground);
+	color: var(--ink-3);
 	transition: color 150ms;
 }
 
 .theme-toggle [data-slot='toggle']:hover,
 .theme-toggle [data-slot='toggle'][data-pressed] {
-	color: var(--ui-foreground);
+	color: var(--ink);
 }
 
 .theme-toggle [data-slot='toggle'][data-pressed] {
-	border-color: var(--ui-foreground);
+	border-color: var(--line-strong);
 	background: transparent;
 }
 
@@ -249,8 +183,8 @@ body {
 .shiki {
 	color: light-dark(var(--shiki-light), var(--shiki-dark));
 	/* The page's own paper/ink tinted a little, not the theme's white or blue-grey. */
-	background-color: color-mix(in oklab, var(--ui-foreground) 4%, var(--canvas));
-	border: 1px solid color-mix(in oklab, var(--ui-foreground) 14%, transparent);
+	background-color: var(--bg-sunk);
+	border: 1px solid var(--line);
 	border-radius: 0;
 	padding-block: 0.875rem;
 	max-height: calc(20lh + 1.75rem);
@@ -277,7 +211,7 @@ body {
 	width: 2ch;
 	margin-right: 1.5em;
 	text-align: right;
-	color: light-dark(#8c959f, #6e7681);
+	color: light-dark(var(--color-stone-400), var(--color-stone-500));
 	user-select: none;
 }
 
@@ -318,4 +252,268 @@ body {
 	background: color-mix(in oklab, var(--canvas) 55%, transparent);
 	backdrop-filter: blur(8px);
 	color: var(--ui-foreground);
+}
+
+/* ui-sdk parts in the prototype's shapes. */
+[data-slot='button'].pill {
+	gap: 8px;
+	min-height: 48px;
+	padding-inline: 24px;
+	border-radius: 0;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+[data-slot='button'].header-cta {
+	flex: none;
+	min-height: 40px;
+	padding-inline: 18px;
+	font-size: 14px;
+}
+
+[data-slot='button'].menu-btn {
+	display: none;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	margin-left: auto;
+	border-radius: 0;
+	background: var(--bg-elev);
+}
+
+@media (max-width: 680px) {
+	[data-slot='button'].menu-btn {
+		display: inline-flex;
+	}
+}
+
+/* The status dot stays round. */
+.chip .dot {
+	border-radius: 50%;
+}
+
+/* Japanese line breaking: break between phrases, keep closing marks and small kana off the
+   start of a line, and avoid one-character last lines. */
+:lang(ja) :is(h1, h2, h3, h4, p, li, dd, dt, label) {
+	line-break: strict;
+	word-break: auto-phrase;
+}
+
+:lang(ja) :is(p, li, dd) {
+	text-wrap: pretty;
+}
+
+:lang(ja) :is(h1, h2, h3) {
+	text-wrap: balance;
+}
+
+[data-slot='separator'].rule {
+	margin: 64px 0 0;
+}
+
+[data-slot='avatar'].round {
+	width: 56px;
+	height: 56px;
+	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--bg-sunk);
+}
+
+[data-slot='avatar'].square {
+	width: 100%;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 0;
+	background: var(--bg-sunk);
+}
+
+[data-slot='avatar'].profile {
+	width: 168px;
+	height: 168px;
+	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--bg-sunk);
+}
+
+@media (max-width: 680px) {
+	[data-slot='avatar'].profile {
+		width: 120px;
+		height: 120px;
+		border-radius: 0;
+	}
+}
+
+[data-slot='avatar'] img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* Contact form. */
+.form-shell {
+	max-width: 680px;
+	margin-top: 36px;
+}
+
+.form-shell [data-slot='field'],
+.form-shell .consent-field {
+	margin-bottom: 22px;
+}
+
+.form-shell [data-slot='field-label'] {
+	font-size: 14.5px;
+	font-weight: 700;
+}
+
+.form-shell :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']) {
+	width: 100%;
+	min-height: 50px;
+	font-size: 15.5px;
+}
+
+.form-shell [data-slot='textarea'] {
+	min-height: 150px;
+}
+
+.form-shell [data-slot='field-error'] {
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.req,
+.opt {
+	margin-left: 8px;
+	padding: 2px 7px;
+	border-radius: 0;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	vertical-align: 2px;
+}
+
+.req {
+	background: var(--accent);
+	color: var(--accent-ink-on);
+}
+
+.opt {
+	background: var(--bg-sunk);
+	color: var(--ink-2);
+}
+
+.consent-field {
+	padding: 16px 18px;
+	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--bg-elev);
+	font-size: 14px;
+	line-height: 1.7;
+	color: var(--ink-2);
+}
+
+.consent-field strong {
+	color: var(--ink);
+}
+
+.privacy-note {
+	margin-top: 22px;
+	padding: 16px 18px;
+	border-radius: 0;
+	background: var(--bg-sunk);
+	color: var(--ink-2);
+	font-size: 13px;
+	line-height: 1.8;
+}
+
+.privacy-note strong {
+	display: block;
+	margin-bottom: 4px;
+	color: var(--ink);
+	font-size: 13px;
+	letter-spacing: 0.04em;
+}
+
+.form-actions {
+	margin-top: 28px;
+}
+
+.form-actions [data-slot='button'] {
+	min-width: 220px;
+	min-height: 54px;
+	justify-content: center;
+	font-size: 16px;
+}
+
+@media (max-width: 680px) {
+	.form-actions [data-slot='button'] {
+		width: 100%;
+	}
+}
+
+.done-box {
+	margin-top: 36px;
+	padding: 44px 36px;
+	border: 1px solid var(--line);
+	border-radius: 0;
+	background: var(--bg-elev);
+	text-align: center;
+}
+
+.done-box .check-ring {
+	display: grid;
+	width: 60px;
+	height: 60px;
+	margin: 0 auto 18px;
+	place-items: center;
+	border-radius: 0;
+	background: var(--ok-soft);
+	color: var(--ok);
+}
+
+.done-box h2 {
+	margin: 0 0 8px;
+	font-size: 20px;
+	font-weight: 900;
+}
+
+.done-box p {
+	margin: 0 0 24px;
+	color: var(--ink-2);
+}
+
+/* The current page in the nav is marked by the underline only. */
+nav.main [data-slot='navigation-menu-link'] {
+	background: transparent;
+}
+
+nav.main [data-slot='navigation-menu-link'][aria-current='page'] {
+	background: transparent;
+}
+
+.consent-field {
+	display: grid !important;
+	grid-template-columns: auto 1fr;
+	align-items: start;
+	gap: 0 12px;
+}
+
+.consent-field [data-slot='field-label'] {
+	color: var(--ink-2);
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 1.7;
+}
+
+.consent-field [data-slot='checkbox'] {
+	margin-top: 4px;
+	width: 20px;
+	height: 20px;
+}
+
+.consent-field [data-slot='field-error'] {
+	grid-column: 2;
+	margin-top: 6px;
 }

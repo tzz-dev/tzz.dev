@@ -43,9 +43,15 @@
 			page.data.tag?.name ??
 			(page.route.id === '/blog'
 				? m.nav_blog()
-				: page.route.id === '/tags'
-					? m.tags_title()
-					: SITE_NAME)
+				: page.route.id === '/projects'
+					? m.nav_projects()
+					: page.route.id === '/profile'
+						? m.nav_profile()
+						: page.route.id === '/contact'
+							? m.nav_contact()
+							: page.route.id === '/tags'
+								? m.tags_title()
+								: SITE_NAME)
 	);
 	const post = $derived(page.data.post);
 	const absolute = (url: string) => (/^https?:\/\//.test(url) ? url : SITE_URL + url);
@@ -56,6 +62,15 @@
 </script>
 
 <svelte:head>
+	{#if getLocale() === 'ja'}
+		<!-- Web fonts for Japanese only: the body face, and the serif of the footer motto. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@600;700&display=swap"
+		/>
+	{/if}
 	<link rel="icon" href={favicon} type="image/svg+xml" />
 	<link rel="icon" href="/favicon.ico" sizes="32x32" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />

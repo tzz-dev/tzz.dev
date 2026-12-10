@@ -57,7 +57,7 @@
 </script>
 
 <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-	<p class="text-sm text-neutral-600 dark:text-neutral-400">
+	<p class="text-sm text-(--ink-2)">
 		{m.heatmap_total({ count: total, year })}
 	</p>
 	{#if years.length > 1}
@@ -67,9 +67,9 @@
 					type="button"
 					aria-pressed={y === year}
 					onclick={() => (picked = y)}
-					class="h-8 min-w-14 border px-3 text-sm transition-colors {y === year
-						? 'border-(--accent-strong) bg-(--accent-strong) text-white'
-						: 'border-transparent text-neutral-600 hover:text-(--ui-foreground) dark:text-neutral-400'}"
+					class="h-8 min-w-14 rounded-none border px-3 text-sm transition-colors {y === year
+						? 'border-(--accent-deep) bg-(--accent-deep) text-(--accent-ink)'
+						: 'border-transparent text-(--ink-2) hover:text-(--ink)'}"
 				>
 					{y}
 				</button>
@@ -78,7 +78,7 @@
 	{/if}
 </div>
 
-<div class="mt-3 overflow-x-auto border border-(--line) p-4">
+<div class="panel mt-3 overflow-x-auto p-4">
 	<div
 		class="heatmap"
 		style:--columns={grid.columns}
@@ -101,10 +101,6 @@
 </div>
 
 <style>
-	div.border {
-		--line: color-mix(in oklab, var(--ui-foreground) 30%, var(--canvas));
-	}
-
 	.heatmap {
 		display: grid;
 		grid-template-rows: auto repeat(7, auto);
@@ -119,24 +115,25 @@
 		font-size: 11px;
 		line-height: 1.6;
 		white-space: nowrap;
-		color: var(--ui-muted-foreground);
+		color: var(--ink-3);
 	}
 
 	.cell {
 		aspect-ratio: 1;
-		background: color-mix(in oklab, var(--ui-foreground) 7%, var(--canvas));
+		border-radius: 0;
+		background: var(--bg-sunk);
 	}
 
 	.cell[data-level='1'] {
-		background: color-mix(in oklab, var(--accent) 35%, var(--canvas));
+		background: color-mix(in oklab, var(--accent) 35%, var(--bg-sunk));
 	}
 
 	.cell[data-level='2'] {
-		background: color-mix(in oklab, var(--accent) 60%, var(--canvas));
+		background: color-mix(in oklab, var(--accent) 60%, var(--bg-sunk));
 	}
 
 	.cell[data-level='3'] {
-		background: color-mix(in oklab, var(--accent) 80%, var(--canvas));
+		background: color-mix(in oklab, var(--accent) 80%, var(--bg-sunk));
 	}
 
 	.cell[data-level='4'] {
