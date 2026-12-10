@@ -45,8 +45,8 @@
 		</div>
 		<div class="footer-bottom">
 			<p class="copy" lang={c.fallback ? 'ja' : undefined}>{c.content.footer.copy}</p>
-			<ThemeToggle />
 			<p class="old serif">{m.site_slogan()}</p>
+			<ThemeToggle />
 		</div>
 	</div>
 </footer>

@@ -162,7 +162,7 @@ const ja: Content = {
 	blogLabel: 'ブログ',
 	footer: {
 		motto: '設計から運用まで、「確かに動く」ところまで作り切る。',
-		copy: '© 2026 Tzz'
+		copy: '© 2026 Tzz.Dev'
 	},
 	contactPage: {
 		title: 'お問い合わせ',
