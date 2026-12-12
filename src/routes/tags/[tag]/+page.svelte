@@ -4,7 +4,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/site.ts';
-	import PostItem from '#lib/components/PostItem.svelte';
+	import PostRow from '#lib/components/PostRow.svelte';
 
 	let { data }: PageProps = $props();
 </script>
@@ -24,9 +24,7 @@
 
 	<ul class="mt-8 post-list">
 		{#each data.posts as post (post.slug)}
-			<li class="px-5 py-5">
-				<PostItem {post} />
-			</li>
+			<li class="px-5 py-4"><PostRow {post} /></li>
 		{/each}
 	</ul>
 </main>

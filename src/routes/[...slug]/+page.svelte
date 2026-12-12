@@ -6,7 +6,7 @@
 	import { pageTitle } from '#lib/site.ts';
 	import { tagSlug } from '#lib/tags.ts';
 	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
-	import PostItem from '#lib/components/PostItem.svelte';
+	import PostRow from '#lib/components/PostRow.svelte';
 
 	let { data }: PageProps = $props();
 
@@ -68,9 +68,7 @@
 		<h1 class="page-title !mt-0 mt-6">{data.section.name}</h1>
 		<ul class="mt-8 post-list">
 			{#each data.section.posts as post (post.slug)}
-				<li class="px-5 py-5">
-					<PostItem {post} />
-				</li>
+				<li class="px-5 py-4"><PostRow {post} /></li>
 			{/each}
 		</ul>
 	{/if}

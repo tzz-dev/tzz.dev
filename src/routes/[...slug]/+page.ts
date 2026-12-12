@@ -22,7 +22,10 @@ export const load: PageLoad = ({ params }) => {
 	// A folder of posts, e.g. /tool/hugo: a list of what is in it.
 	const section = getSection(locale, params.slug);
 	if (section) {
-		const posts = section.posts.map(({ component, ...meta }) => meta);
+		const posts = section.posts.map(({ component, ...meta }) => ({
+			...meta,
+			category: sectionsOf(locale, meta.slug).at(-1)
+		}));
 		const availableLocales = locales.filter((l) => getSection(l, params.slug));
 		return {
 			kind: 'section' as const,

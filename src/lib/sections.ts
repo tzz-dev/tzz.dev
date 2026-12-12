@@ -4,10 +4,18 @@ import { getPosts } from '#lib/posts.ts';
  * Display names of the folders under src/content/posts, which are also URL segments
  * (/tool/hugo/...). A folder not listed shows its own name, capitalised.
  */
+const proper = {
+	laravel: 'Laravel',
+	linux: 'Linux',
+	hugo: 'Hugo',
+	vuepress: 'VuePress',
+	vscode: 'VS Code'
+};
+
 const names: Record<string, Record<string, string>> = {
-	ja: { frontend: 'フロントエンド', backend: 'バックエンド', tool: 'ツール', laravel: 'Laravel' },
-	'zh-CN': { frontend: '前端', backend: '后端', tool: '工具', laravel: 'Laravel' },
-	en: { frontend: 'Frontend', backend: 'Backend', tool: 'Tools', laravel: 'Laravel' }
+	ja: { frontend: 'フロントエンド', backend: 'バックエンド', tool: 'ツール', ...proper },
+	'zh-CN': { frontend: '前端', backend: '后端', tool: '工具', ...proper },
+	en: { frontend: 'Frontend', backend: 'Backend', tool: 'Tools', ...proper }
 };
 
 export function sectionName(locale: string, segment: string) {

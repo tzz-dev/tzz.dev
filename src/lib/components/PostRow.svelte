@@ -17,7 +17,7 @@
 	let { post }: Props = $props();
 </script>
 
-<!-- Like PostItem, the title link covers the whole row; category and tag links sit above it. -->
+<!-- The title link covers the whole row; category and tag links sit above it. -->
 <div class="group relative grid gap-x-5 gap-y-1 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
 	<time
 		datetime={post.date}

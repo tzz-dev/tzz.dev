@@ -385,7 +385,8 @@
 
 /* One focus ring only: the border turns orange and the outline sits on top of it,
    so ui-sdk's halo, the forms plugin's shadow and the global offset outline don't stack. */
-.form-shell :is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']):focus-visible {
+.form-shell
+	:is([data-slot='input'], [data-slot='textarea'], [data-slot='select-trigger']):focus-visible {
 	border-color: var(--accent);
 	box-shadow: none;
 	outline: 2px solid var(--accent);
