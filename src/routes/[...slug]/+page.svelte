@@ -5,6 +5,7 @@
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/site.ts';
 	import { tagSlug } from '#lib/tags.ts';
+	import PostStats from '#lib/components/PostStats.svelte';
 	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import PostRow from '#lib/components/PostRow.svelte';
 
@@ -34,6 +35,7 @@
 						</span>
 					{/if}
 					<span>· {m.post_reading_time({ minutes: data.post.minutes })}</span>
+					<PostStats slug={data.post.slug} />
 				</div>
 				{#if data.post.tags?.length}
 					<ul class="mt-3 flex flex-wrap gap-2 text-sm">
