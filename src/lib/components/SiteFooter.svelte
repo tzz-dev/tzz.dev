@@ -4,6 +4,7 @@
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { contentFor } from '#lib/content.ts';
 	import { PROFILE_GITHUB_URL, TWITTER_URL } from '#lib/site.ts';
+	import RssLink from '#lib/components/RssLink.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 
 	const c = $derived(contentFor(getLocale()));
@@ -38,8 +39,7 @@
 					<li><a href={PROFILE_GITHUB_URL} target="_blank" rel="noopener">GitHub</a></li>
 					<li><a href={TWITTER_URL} target="_blank" rel="noopener">X</a></li>
 					<!-- eslint-enable svelte/no-navigation-without-resolve -->
-					<!-- The feed is a file, not a page: reload so the client router doesn't look for a route. -->
-					<li><a href={resolve(localizeHref('/rss.xml'))} data-sveltekit-reload>RSS</a></li>
+					<li><RssLink label="RSS" /></li>
 				</ul>
 			</div>
 		</div>
