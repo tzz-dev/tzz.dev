@@ -57,7 +57,7 @@
 		<h1 class="page-title !mt-0">{m.nav_blog()}</h1>
 		<RssLink
 			label={m.blog_rss()}
-			class="border border-(--line-strong) bg-(--bg-elev) px-4 py-2 text-sm font-bold no-underline hover:border-(--accent) hover:text-(--accent-deep)"
+			class="justify-items-center border border-(--line-strong) bg-(--bg-elev) px-4 py-2 text-sm font-bold no-underline hover:border-(--accent) hover:text-(--accent-deep)"
 		/>
 	</div>
 

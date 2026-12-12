@@ -29,7 +29,11 @@
 	onDestroy(() => clearTimeout(timer));
 </script>
 
-<a {href} data-sveltekit-reload onclick={copy} class={className}>
-	{copied ? m.blog_rss_copied() : label}
+<!-- Both texts share one grid cell, so the link is as wide as the longer one and does not jump. -->
+<a {href} data-sveltekit-reload onclick={copy} class={['inline-grid', className]}>
+	<span class="col-start-1 row-start-1" class:invisible={copied}>{label}</span>
+	<span class="col-start-1 row-start-1" class:invisible={!copied} aria-hidden="true">
+		{m.blog_rss_copied()}
+	</span>
 </a>
 <span class="sr-only" role="status">{copied ? m.blog_rss_copied() : ''}</span>
