@@ -7,9 +7,11 @@
 	import { tagSlug } from '#lib/tags.ts';
 	import PostStats from '#lib/components/PostStats.svelte';
 	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
+	import { useViews } from '#lib/views.svelte.ts';
 	import PostRow from '#lib/components/PostRow.svelte';
 
 	let { data }: PageProps = $props();
+	const viewsOf = useViews(() => data.kind === 'section');
 
 	const fmt = $derived(new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long' }));
 </script>
@@ -70,7 +72,7 @@
 		<h1 class="page-title !mt-0 mt-6">{data.section.name}</h1>
 		<ul class="mt-8 post-list">
 			{#each data.section.posts as post (post.slug)}
-				<li class="px-5 py-4"><PostRow {post} /></li>
+				<li class="px-5 py-4"><PostRow {post} views={viewsOf(post.slug)} /></li>
 			{/each}
 		</ul>
 	{/if}

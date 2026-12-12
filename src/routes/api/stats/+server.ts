@@ -19,10 +19,24 @@ const reply = (body: unknown, status = 200) =>
 	json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
 export const GET: RequestHandler = async ({ url }) => {
-	const slug = url.searchParams.get('slug') ?? '';
-	if (!slugs.has(slug)) return reply({ error: 'not found' }, 404);
 	// Without a database there is nothing to show; the page then leaves the counts out.
 	if (!supabase) return reply({ error: 'unavailable' }, 503);
+
+	// No slug: the views of every post, for the lists. Posts nobody has opened have no entry.
+	if (!url.searchParams.has('slug')) {
+		const { data, error } = await supabase
+			.from('post_stats')
+			.select('slug, views')
+			.returns<{ slug: string; views: number }[]>();
+		if (error) {
+			console.error('[stats] reading failed', error.message);
+			return reply({ error: 'failed' }, 502);
+		}
+		return reply(Object.fromEntries(data.map((row) => [row.slug, row.views])));
+	}
+
+	const slug = url.searchParams.get('slug') ?? '';
+	if (!slugs.has(slug)) return reply({ error: 'not found' }, 404);
 
 	const { data, error } = await supabase
 		.from('post_stats')

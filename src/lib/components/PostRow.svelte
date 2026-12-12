@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { m } from '#lib/paraglide/messages.js';
+	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { tagSlug } from '#lib/tags.ts';
 
 	type Props = {
@@ -12,9 +13,11 @@
 			tags?: string[];
 			category?: { path: string; name: string };
 		};
+		/** Undefined until known (or when the counts are not available): then nothing is shown. */
+		views?: number;
 	};
 
-	let { post }: Props = $props();
+	let { post, views }: Props = $props();
 </script>
 
 <!-- The title link covers the whole row; category and tag links sit above it. -->
@@ -54,6 +57,11 @@
 					{tag}
 				</a>
 			{/each}
+			{#if views !== undefined}
+				<span class="ml-auto text-xs text-(--ink-2) tabular-nums">
+					{m.post_views({ count: new Intl.NumberFormat(getLocale()).format(views) })}
+				</span>
+			{/if}
 		</div>
 	</div>
 </div>

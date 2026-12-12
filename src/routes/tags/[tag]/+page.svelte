@@ -4,9 +4,11 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/site.ts';
+	import { useViews } from '#lib/views.svelte.ts';
 	import PostRow from '#lib/components/PostRow.svelte';
 
 	let { data }: PageProps = $props();
+	const viewsOf = useViews();
 </script>
 
 <svelte:head>
@@ -24,7 +26,7 @@
 
 	<ul class="mt-8 post-list">
 		{#each data.posts as post (post.slug)}
-			<li class="px-5 py-4"><PostRow {post} /></li>
+			<li class="px-5 py-4"><PostRow {post} views={viewsOf(post.slug)} /></li>
 		{/each}
 	</ul>
 </main>

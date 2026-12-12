@@ -9,6 +9,7 @@
 	import avatar from '#lib/assets/avatar.png';
 	import PostHeatmap from '#lib/components/PostHeatmap.svelte';
 	import RssLink from '#lib/components/RssLink.svelte';
+	import { useViews } from '#lib/views.svelte.ts';
 	import PostRow from '#lib/components/PostRow.svelte';
 
 	let { data }: PageProps = $props();
@@ -25,6 +26,8 @@
 			posts: rest.filter((p) => p.date.startsWith(year))
 		}));
 	});
+
+	const viewsOf = useViews();
 
 	const heading = 'text-xs font-semibold tracking-wide text-(--ink-2) uppercase';
 </script>
@@ -81,6 +84,13 @@
 								{m.blog_latest()}
 							</span>
 							<time datetime={latest.date}>{fmt.format(new Date(latest.date))}</time>
+							{#if viewsOf(latest.slug) !== undefined}
+								<span class="tabular-nums">
+									{m.post_views({
+										count: new Intl.NumberFormat(getLocale()).format(viewsOf(latest.slug) ?? 0)
+									})}
+								</span>
+							{/if}
 						</div>
 						<h2 class="mt-3 text-2xl font-bold">
 							<a
@@ -123,7 +133,7 @@
 					</h2>
 					<ul class="mt-4 post-list">
 						{#each posts as post (post.slug)}
-							<li class="px-5 py-4"><PostRow {post} /></li>
+							<li class="px-5 py-4"><PostRow {post} views={viewsOf(post.slug)} /></li>
 						{/each}
 					</ul>
 				</section>
