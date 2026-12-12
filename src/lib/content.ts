@@ -23,7 +23,7 @@ export type Project = {
 
 export type Content = {
 	name: string;
-	/** Document titles: the home page, and `page｜name` for the others. */
+	/** Document title of the home page; the other pages use `pageTitle`. */
 	homeTitle: string;
 	description: string;
 	hero: {

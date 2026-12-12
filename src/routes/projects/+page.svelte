@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { introTitle } from '#lib/site.ts';
+	import { pageTitle } from '#lib/site.ts';
 	import ExternalIcon from '#lib/components/ExternalIcon.svelte';
 	import ProjectStatus from '#lib/components/ProjectStatus.svelte';
 
@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-	<title>{introTitle(c.projectsPage.title, c.name)}</title>
+	<title>{pageTitle(c.projectsPage.title)}</title>
 </svelte:head>
 
 <main id="main" {lang}>

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { introTitle } from '#lib/site.ts';
+	import { pageTitle } from '#lib/site.ts';
 	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 	import { Avatar, AvatarFallback, AvatarImage } from '@ui-sdk/svelte/avatar';
@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>{introTitle(c.profile.title, c.name)}</title>
+	<title>{pageTitle(c.profile.title)}</title>
 </svelte:head>
 
 <main id="main" {lang}>

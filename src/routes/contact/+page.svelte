@@ -12,7 +12,7 @@
 		SelectValue
 	} from '@ui-sdk/svelte/select';
 	import { Textarea } from '@ui-sdk/svelte/textarea';
-	import { introTitle } from '#lib/site.ts';
+	import { pageTitle } from '#lib/site.ts';
 	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
 
@@ -71,7 +71,7 @@
 </script>
 
 <svelte:head>
-	<title>{introTitle(p.title, c.name)}</title>
+	<title>{pageTitle(p.title)}</title>
 </svelte:head>
 
 <main id="main" {lang}>

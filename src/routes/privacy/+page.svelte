@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { PageProps } from './$types';
-	import { introTitle } from '#lib/site.ts';
+	import { pageTitle } from '#lib/site.ts';
 
 	let { data }: PageProps = $props();
 	const c = $derived(data.content);
@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-	<title>{introTitle(p.title, c.name)}</title>
+	<title>{pageTitle(p.title)}</title>
 </svelte:head>
 
 <main id="main" {lang}>
