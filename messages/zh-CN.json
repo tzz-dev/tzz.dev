@@ -26,6 +26,7 @@
 	"post_views": "{count} 次阅读",
 	"post_like": "点赞",
 	"post_liked": "已点赞",
+	"post_comments": "评论",
 	"tags_title": "标签",
 	"back_to_top": "回到顶部",
 	"error_title": "页面不存在",

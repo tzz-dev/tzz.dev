@@ -26,6 +26,7 @@
 	"post_views": "{count} views",
 	"post_like": "Like",
 	"post_liked": "Liked",
+	"post_comments": "Comments",
 	"tags_title": "Tags",
 	"back_to_top": "Back to top",
 	"error_title": "Page not found",

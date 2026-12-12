@@ -26,6 +26,7 @@
 	"post_views": "{count}回閲覧",
 	"post_like": "いいね",
 	"post_liked": "いいね済み",
+	"post_comments": "コメント",
 	"tags_title": "タグ",
 	"back_to_top": "ページの先頭へ",
 	"error_title": "ページが見つかりません",

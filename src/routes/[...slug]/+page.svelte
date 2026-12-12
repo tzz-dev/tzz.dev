@@ -5,6 +5,7 @@
 	import { getLocale, localizeHref } from '#lib/paraglide/runtime.js';
 	import { pageTitle } from '#lib/site.ts';
 	import { tagSlug } from '#lib/tags.ts';
+	import Comments from '#lib/components/Comments.svelte';
 	import PostStats from '#lib/components/PostStats.svelte';
 	import Breadcrumb from '#lib/components/Breadcrumb.svelte';
 	import { useViews } from '#lib/views.svelte.ts';
@@ -66,6 +67,8 @@
 				<Post />
 			</div>
 		</article>
+
+		<Comments slug={data.post.slug} />
 	{:else}
 		<Breadcrumb sections={data.sections} currentIsLast />
 

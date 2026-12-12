@@ -18,3 +18,15 @@ export const urlFor = (path: string, locale: Locale) =>
 	SITE_URL + localizeHref(path, { locale }).replace(/(.)\/$/, '$1');
 /** The personal GitHub account (the repository above lives under an organisation). */
 export const PROFILE_GITHUB_URL = 'https://github.com/tzz-dev';
+
+/**
+ * giscus, the comments under posts, which live in this repository's GitHub Discussions. The IDs
+ * are public; get the category's from https://giscus.app once Discussions is on and the giscus app
+ * is installed. Without a `categoryId` the comments are not shown.
+ */
+export const GISCUS = {
+	repo: 'tzz-dev/tzz.dev',
+	repoId: 'R_kgDOOLnEIA',
+	category: 'Comments',
+	categoryId: 'DIC_kwDOOLnEIM4DNTNl'
+};
