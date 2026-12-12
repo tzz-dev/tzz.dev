@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/paraglide/runtime.js';
-	import { GISCUS } from '#lib/site.ts';
+	import { GISCUS, SITE_URL } from '#lib/site.ts';
 
 	// `slug` is the post's path, shared by its languages, so one conversation serves all of them.
 	let { slug }: { slug: string } = $props();
@@ -9,11 +9,16 @@
 	let box: HTMLElement | undefined = $state();
 	const enabled = Boolean(GISCUS.categoryId);
 
-	// The page's colour scheme: the reader's choice on <html>, else the system's.
-	const scheme = () => {
+	// The giscus theme for the page's colour scheme (the reader's choice on <html>, else the
+	// system's): our own stylesheets in static/. giscus only loads a theme from a public https
+	// address, so while developing it uses its built-in ones.
+	const theme = () => {
 		const chosen = document.documentElement.dataset.colorScheme;
-		if (chosen === 'light' || chosen === 'dark') return chosen;
-		return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		const dark =
+			chosen === 'dark' ||
+			(chosen !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+		const name = dark ? 'dark' : 'light';
+		return import.meta.env.PROD ? `${SITE_URL}/giscus-${name}.css` : name;
 	};
 
 	// (Re)loads giscus when the post or the language changes.
@@ -36,7 +41,7 @@
 			reactionsEnabled: '1',
 			emitMetadata: '0',
 			inputPosition: 'top',
-			theme: scheme(),
+			theme: theme(),
 			lang: getLocale(),
 			loading: 'lazy'
 		}).forEach(([key, value]) => (script.dataset[key] = value));
@@ -50,7 +55,7 @@
 		const update = () => {
 			const frame = box?.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
 			frame?.contentWindow?.postMessage(
-				{ giscus: { setConfig: { theme: scheme() } } },
+				{ giscus: { setConfig: { theme: theme() } } },
 				'https://giscus.app'
 			);
 		};
