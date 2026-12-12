@@ -23,7 +23,7 @@ export type Project = {
 
 export type Content = {
 	name: string;
-	/** Document title of the home page; the other pages use `pageTitle`. */
+	/** Page part of the home page title (`pageTitle` adds the site name), like the other pages. */
 	homeTitle: string;
 	description: string;
 	hero: {
@@ -107,7 +107,7 @@ export type ContactPage = {
 
 const ja: Content = {
 	name: 'Tzz',
-	homeTitle: 'Tzz｜フルスタックエンジニア／テクニカルコンサルタント',
+	homeTitle: 'フルスタックエンジニア／テクニカルコンサルタント',
 	description:
 		'フルスタックエンジニア、Tzzのサイト。Webサービスの設計・開発から技術相談まで。BMS領域5年、Niagara 4 Developer認定保有。',
 	hero: {

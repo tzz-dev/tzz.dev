@@ -2,6 +2,7 @@
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import { pageTitle } from '#lib/site.ts';
 	import { Separator } from '@ui-sdk/svelte/separator';
 	import LinkButton from '#lib/components/LinkButton.svelte';
 	import ExternalIcon from '#lib/components/ExternalIcon.svelte';
@@ -16,7 +17,7 @@
 </script>
 
 <svelte:head>
-	<title>{c.homeTitle}</title>
+	<title>{pageTitle(c.homeTitle)}</title>
 </svelte:head>
 
 <main id="main" {lang}>
