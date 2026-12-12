@@ -13,10 +13,14 @@
 	} from '@ui-sdk/svelte/select';
 	import { Textarea } from '@ui-sdk/svelte/textarea';
 	import { introTitle } from '#lib/site.ts';
+	import { resolve } from '$app/paths';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
 
 	let { data }: PageProps = $props();
 	const c = $derived(data.content);
 	const p = $derived(c.contactPage);
+	// The policy name inside the consent title is the link.
+	const [consentBefore, consentAfter] = $derived(p.consentTitle.split(p.consentLink));
 	const lang = $derived(data.fallback ? 'ja' : undefined);
 
 	let done = $state(false);
@@ -120,8 +124,15 @@
 						<CheckboxIndicator aria-hidden="true" />
 					</Checkbox>
 					<FieldLabel>
-						<strong>{p.consentTitle}</strong><span class="req">{p.required}</span><br
-						/>{p.consentText}
+						<strong>
+							{consentBefore}<a
+								href={resolve(localizeHref('/privacy'))}
+								target="_blank"
+								rel="noopener"
+							>
+								{p.consentLink}
+							</a>{consentAfter}
+						</strong><span class="req">{p.required}</span>
 					</FieldLabel>
 					<FieldError match="valueMissing">{p.errors.consent}</FieldError>
 				</Field>
@@ -133,10 +144,6 @@
 					autocomplete="off"
 					aria-hidden="true"
 				/>
-				<div class="privacy-note">
-					<strong>{p.privacyTitle}</strong>
-					{p.privacyText}
-				</div>
 				<div class="form-actions">
 					<Button type="submit" class="pill" data-variant="solid" disabled={sending}>
 						{sending ? p.sending : p.submit}

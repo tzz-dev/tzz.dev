@@ -18,7 +18,7 @@
 	const path = $derived(deLocalizeHref(page.url.pathname));
 	// Home is only `/`; every other section owns its subtree. Posts live at the top level
 	// (`/tool/hugo/...`), so anything that isn't one of the introduction pages belongs to the blog.
-	const intro = ['/projects', '/profile', '/contact'];
+	const intro = ['/projects', '/profile', '/contact', '/privacy'];
 	const inIntro = (to: string) => path === to || path.startsWith(to + '/');
 	const links = $derived([
 		{ label: m.nav_home(), to: '/', current: path === '/' },

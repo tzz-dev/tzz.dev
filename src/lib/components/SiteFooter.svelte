@@ -44,7 +44,11 @@
 			</div>
 		</div>
 		<div class="footer-bottom">
-			<p class="copy" lang={c.fallback ? 'ja' : undefined}>{c.content.footer.copy}</p>
+			<p class="copy" lang={c.fallback ? 'ja' : undefined}>
+				{c.content.footer.copy}
+				·
+				<a href={resolve(localizeHref('/privacy'))}>{c.content.privacyPage.title}</a>
+			</p>
 			<p class="old serif">{m.site_slogan()}</p>
 			<ThemeToggle />
 		</div>

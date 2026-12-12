@@ -427,24 +427,6 @@
 	color: var(--ink);
 }
 
-.privacy-note {
-	margin-top: 22px;
-	padding: 16px 18px;
-	border-radius: 0;
-	background: var(--bg-sunk);
-	color: var(--ink-2);
-	font-size: 13px;
-	line-height: 1.8;
-}
-
-.privacy-note strong {
-	display: block;
-	margin-bottom: 4px;
-	color: var(--ink);
-	font-size: 13px;
-	letter-spacing: 0.04em;
-}
-
 .form-actions {
 	margin-top: 28px;
 }

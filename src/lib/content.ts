@@ -47,6 +47,7 @@ export type Content = {
 	notes: { kicker: string; title: string; lead: string; more: string };
 	contactBand: { title: string; text: string; cta: string };
 	contactPage: ContactPage;
+	privacyPage: PrivacyPage;
 	blogLabel: string;
 	footer: { motto: string; copy: string };
 	projectsPage: {
@@ -71,6 +72,13 @@ export type Content = {
 	};
 };
 
+export type PrivacyPage = {
+	title: string;
+	lead: string;
+	sections: { title: string; paragraphs: string[] }[];
+	updated: string;
+};
+
 export type ContactPage = {
 	title: string;
 	leads: string[];
@@ -87,9 +95,8 @@ export type ContactPage = {
 	topics: { value: string; label: string }[];
 	errors: { name: string; email: string; topic: string; message: string; consent: string };
 	consentTitle: string;
-	consentText: string;
-	privacyTitle: string;
-	privacyText: string;
+	/** The part of `consentTitle` that links to the privacy page. */
+	consentLink: string;
 	submit: string;
 	sending: string;
 	sendError: string;
@@ -194,17 +201,65 @@ const ja: Content = {
 			message: '内容を入力してください。',
 			consent: '送信にはプライバシーポリシーへの同意が必要です。'
 		},
-		consentTitle: 'プライバシーポリシーへの同意',
-		consentText: '入力された情報の取り扱いについて確認し、同意します。',
-		privacyTitle: 'プライバシーについて',
-		privacyText:
-			'入力された情報は、連絡への対応のためにのみ使用します。法令に基づく場合を除き、本人の同意なく第三者へ提供しません。',
+		consentTitle: 'プライバシーポリシーに同意します',
+		consentLink: 'プライバシーポリシー',
 		submit: '送信する',
 		sending: '送信中…',
 		sendError: '送信できませんでした。時間をおいて、もう一度お試しください。',
 		doneTitle: '送信ありがとうございました。',
 		doneText: '内容を確認のうえ、必要に応じて返信します。',
 		back: 'フォームに戻る'
+	},
+	privacyPage: {
+		title: 'プライバシーポリシー',
+		lead: '当サイト（tzz.dev）で取得する情報と、その取り扱いについて説明します。',
+		sections: [
+			{
+				title: '取得する情報',
+				paragraphs: [
+					'お問い合わせフォームに入力された、お名前、会社名・所属（任意）、メールアドレス、相談テーマ、内容を取得します。',
+					'フォームの送信以外で、個人を特定できる情報を当サイトが取得することはありません。'
+				]
+			},
+			{
+				title: '利用目的',
+				paragraphs: [
+					'取得した情報は、お問い合わせへの対応（内容の確認と返信）のためにのみ使用します。'
+				]
+			},
+			{
+				title: '情報の送信と保管',
+				paragraphs: [
+					'フォームの内容は、メール配信サービス（Resend）を通じて運営者のメールアドレスに送信されます。当サイトのサーバーやデータベースには保存しません。',
+					'受信したメールは、対応が完了したあと、必要な期間のみ保管し、不要になった時点で削除します。'
+				]
+			},
+			{
+				title: '第三者への提供',
+				paragraphs: [
+					'法令に基づく場合を除き、本人の同意なく第三者へ提供しません。上記のメール配信は、送信の実行のために必要な範囲での委託にあたります。'
+				]
+			},
+			{
+				title: 'Cookieとアクセス解析',
+				paragraphs: [
+					'当サイトは、アクセス解析ツールや広告用のCookieを使用していません。テーマ（ライト／ダーク）の設定など、表示のための情報はお使いのブラウザ内にのみ保存されます。'
+				]
+			},
+			{
+				title: '開示・訂正・削除のご請求',
+				paragraphs: [
+					'ご自身の情報の開示、訂正、削除をご希望の場合は、お問い合わせフォームからご連絡ください。本人確認のうえ、合理的な範囲で対応します。'
+				]
+			},
+			{
+				title: '改定について',
+				paragraphs: [
+					'内容は、必要に応じて予告なく改定することがあります。改定後は、このページに掲載します。'
+				]
+			}
+		],
+		updated: '最終更新日：2026年12月12日'
 	},
 	projectsPage: {
 		title: 'プロジェクト',
