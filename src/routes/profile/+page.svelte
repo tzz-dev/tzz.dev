@@ -41,6 +41,25 @@
 			</ul>
 		</section>
 
+		<section class="block" aria-labelledby="pf-stack">
+			<h2 class="sec" id="pf-stack" style="margin-top:0;">{c.profile.stackTitle}</h2>
+			<p class="stack-note">{c.profile.stackLead}</p>
+			<dl class="tech-stack">
+				{#each c.profile.stack as group (group.group)}
+					<div class="tech-row">
+						<dt>{group.group}</dt>
+						<dd>
+							<ul class="tech-chips">
+								{#each group.items as item (item)}
+									<li>{item}</li>
+								{/each}
+							</ul>
+						</dd>
+					</div>
+				{/each}
+			</dl>
+		</section>
+
 		<section class="block" aria-labelledby="pf-bg">
 			<h2 class="sec" id="pf-bg" style="margin-top:0;">{c.profile.backgroundTitle}</h2>
 			{#each c.profile.background as text (text)}

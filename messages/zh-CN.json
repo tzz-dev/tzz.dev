@@ -35,5 +35,13 @@
 	"nav_menu_open": "打开菜单",
 	"nav_menu_close": "关闭菜单",
 	"footer_site": "站点",
-	"footer_links": "链接"
+	"footer_links": "链接",
+	"blog_rss": "RSS 订阅",
+	"blog_categories": "分类",
+	"blog_tags": "标签",
+	"blog_author": "作者",
+	"blog_profile_link": "查看简介",
+	"blog_latest": "最新文章",
+	"blog_count": "{count} 篇",
+	"blog_by_year": "{year} 年"
 }

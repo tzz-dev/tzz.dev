@@ -117,15 +117,20 @@
 		display: block;
 		padding: 2px 10px;
 		border-radius: 0;
-		background: var(--bg-sunk);
-		color: var(--ink-2);
+		background: var(--accent-soft);
+		color: var(--accent-deep);
 		font-size: 13px;
 		line-height: 1.7;
 		text-decoration: none;
 	}
 
+	.tag::before {
+		content: '#';
+	}
+
 	a.tag:hover {
-		color: var(--accent-deep);
+		background: var(--accent-deep);
+		color: var(--accent-ink-on);
 	}
 }
 

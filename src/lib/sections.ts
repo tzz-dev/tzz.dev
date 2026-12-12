@@ -29,3 +29,30 @@ export function getSection(locale: string, path: string) {
 	if (!posts.length) return undefined;
 	return { path, name: sectionName(locale, path.split('/').pop()!), posts };
 }
+
+export type SectionNode = { path: string; name: string; count: number; children: SectionNode[] };
+
+/** The folders of a locale's posts as a tree; a folder's count includes everything below it. */
+export function getSectionTree(locale: string): SectionNode[] {
+	const roots: SectionNode[] = [];
+	for (const { slug } of getPosts(locale)) {
+		let level = roots;
+		const parts = slug.split('/').slice(0, -1);
+		parts.forEach((segment, i) => {
+			const path = parts.slice(0, i + 1).join('/');
+			let node = level.find((n) => n.path === path);
+			if (!node) {
+				node = { path, name: sectionName(locale, segment), count: 0, children: [] };
+				level.push(node);
+			}
+			node.count++;
+			level = node.children;
+		});
+	}
+	const sort = (nodes: SectionNode[]) => {
+		nodes.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+		nodes.forEach((n) => sort(n.children));
+	};
+	sort(roots);
+	return roots;
+}

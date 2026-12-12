@@ -35,5 +35,13 @@
 	"nav_menu_open": "Open menu",
 	"nav_menu_close": "Close menu",
 	"footer_site": "Site",
-	"footer_links": "Links"
+	"footer_links": "Links",
+	"blog_rss": "Subscribe via RSS",
+	"blog_categories": "Categories",
+	"blog_tags": "Tags",
+	"blog_author": "Author",
+	"blog_profile_link": "View profile",
+	"blog_latest": "Latest",
+	"blog_count": "{count}",
+	"blog_by_year": "{year}"
 }

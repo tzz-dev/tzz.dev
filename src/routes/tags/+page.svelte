@@ -23,7 +23,7 @@
 					class="tag !px-3 !py-1 !text-base"
 				>
 					{tag.name}
-					<span class="text-sm text-(--ink-2)">{tag.count}</span>
+					<span class="text-sm opacity-70">{tag.count}</span>
 				</a>
 			</li>
 		{:else}

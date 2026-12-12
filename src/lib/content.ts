@@ -62,6 +62,9 @@ export type Content = {
 		motto: string;
 		doingTitle: string;
 		doing: string[];
+		stackTitle: string;
+		stackLead: string;
+		stack: { group: string; items: string[] }[];
 		backgroundTitle: string;
 		background: string[];
 		nowTitle: string;
@@ -365,6 +368,36 @@ const ja: Content = {
 			'技術選定・アーキテクチャ・データ設計の相談、設計レビュー',
 			'公式情報の確認と、出典・確認日を含むデータ設計',
 			'ビル設備・BMS領域の知見を活かしたシステム開発・相談'
+		],
+		stackTitle: '使用技術',
+		stackLead: '公開プロジェクトと業務で実際に使用している技術です。',
+		stack: [
+			{
+				group: 'フロントエンド',
+				items: [
+					'TypeScript',
+					'Svelte 5 / SvelteKit',
+					'React / Next.js',
+					'Tailwind CSS',
+					'HTML / CSS'
+				]
+			},
+			{
+				group: 'バックエンド・API',
+				items: ['API設計', 'PostgreSQL', 'データ設計', 'Cloudflare Workers', 'Durable Objects']
+			},
+			{
+				group: 'インフラ・運用',
+				items: ['Vercel', 'Cloudflare', 'Resend', 'Git / GitHub', 'pnpm']
+			},
+			{
+				group: 'リアルタイム通信',
+				items: ['WebRTC', 'WebSocket']
+			},
+			{
+				group: 'ビル設備・BMS',
+				items: ['Tridium Niagara 4', 'ドライバ・モジュール開発']
+			}
 		],
 		backgroundTitle: '背景',
 		background: [

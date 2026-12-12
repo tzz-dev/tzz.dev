@@ -35,5 +35,13 @@
 	"nav_menu_open": "メニューを開く",
 	"nav_menu_close": "メニューを閉じる",
 	"footer_site": "サイト",
-	"footer_links": "リンク"
+	"footer_links": "リンク",
+	"blog_rss": "RSSで購読",
+	"blog_categories": "カテゴリ",
+	"blog_tags": "タグ",
+	"blog_author": "書いている人",
+	"blog_profile_link": "プロフィールを見る",
+	"blog_latest": "最新記事",
+	"blog_count": "{count}本",
+	"blog_by_year": "{year}年"
 }
