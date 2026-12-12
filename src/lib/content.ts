@@ -211,7 +211,7 @@ const ja: Content = {
 		sendError: '送信できませんでした。時間をおいて、もう一度お試しください。',
 		doneTitle: '送信ありがとうございました。',
 		doneText: '内容を確認のうえ、必要に応じて返信します。',
-		back: 'フォームに戻る'
+		back: 'ホームへ戻る'
 	},
 	privacyPage: {
 		title: 'プライバシーポリシー',

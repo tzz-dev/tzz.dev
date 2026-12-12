@@ -11,6 +11,7 @@
 		SelectTrigger,
 		SelectValue
 	} from '@ui-sdk/svelte/select';
+	import LinkButton from '#lib/components/LinkButton.svelte';
 	import { Textarea } from '@ui-sdk/svelte/textarea';
 	import { pageTitle } from '#lib/site.ts';
 	import { resolve } from '$app/paths';
@@ -27,7 +28,6 @@
 	let sending = $state(false);
 	let failed = $state(false);
 	let form = $state<HTMLFormElement>();
-	let formKey = $state(0);
 
 	// ui-sdk checks the required fields before this runs.
 	async function submit(event: SubmitEvent) {
@@ -62,12 +62,6 @@
 			sending = false;
 		}
 	}
-
-	function back() {
-		done = false;
-		failed = false;
-		formKey += 1;
-	}
 </script>
 
 <svelte:head>
@@ -83,77 +77,75 @@
 			<p class="page-lead" style="margin-top:10px;">{p.leads[1]}</p>
 		</div>
 
-		{#key formKey}
-			<form class="form-shell" bind:this={form} onsubmit={submit} hidden={done}>
-				<Field name="name">
-					<FieldLabel>{p.fields.name}<span class="req">{p.required}</span></FieldLabel>
-					<Input type="text" autocomplete="name" required />
-					<FieldError match="valueMissing">{p.errors.name}</FieldError>
-				</Field>
-				<Field name="company">
-					<FieldLabel>{p.fields.company}<span class="opt">{p.optional}</span></FieldLabel>
-					<Input type="text" autocomplete="organization" />
-				</Field>
-				<Field name="email">
-					<FieldLabel>{p.fields.email}<span class="req">{p.required}</span></FieldLabel>
-					<Input type="email" autocomplete="email" required />
-					<FieldError match="valueMissing">{p.errors.email}</FieldError>
-					<FieldError match="typeMismatch">{p.errors.email}</FieldError>
-				</Field>
-				<Field name="topic">
-					<FieldLabel>{p.fields.topic}<span class="req">{p.required}</span></FieldLabel>
-					<Select required placeholder={p.select} items={p.topics}>
-						<SelectTrigger>
-							<SelectValue />
-						</SelectTrigger>
-						<SelectContent>
-							{#each p.topics as topic (topic.value)}
-								<SelectItem value={topic.value}>{topic.label}</SelectItem>
-							{/each}
-						</SelectContent>
-					</Select>
-					<FieldError match="valueMissing">{p.errors.topic}</FieldError>
-				</Field>
-				<Field name="message">
-					<FieldLabel>{p.fields.message}<span class="req">{p.required}</span></FieldLabel>
-					<Textarea required />
-					<FieldError match="valueMissing">{p.errors.message}</FieldError>
-				</Field>
-				<Field name="consent" class="consent-field">
-					<Checkbox required>
-						<CheckboxIndicator aria-hidden="true" />
-					</Checkbox>
-					<FieldLabel>
-						<strong>
-							{consentBefore}<a
-								href={resolve(localizeHref('/privacy'))}
-								target="_blank"
-								rel="noopener"
-							>
-								{p.consentLink}
-							</a>{consentAfter}
-						</strong><span class="req">{p.required}</span>
-					</FieldLabel>
-					<FieldError match="valueMissing">{p.errors.consent}</FieldError>
-				</Field>
-				<input
-					class="hp"
-					type="text"
-					name="website"
-					tabindex="-1"
-					autocomplete="off"
-					aria-hidden="true"
-				/>
-				<div class="form-actions">
-					<Button type="submit" class="pill" data-variant="solid" disabled={sending}>
-						{sending ? p.sending : p.submit}
-					</Button>
-					{#if failed}
-						<p class="send-error" role="alert">{p.sendError}</p>
-					{/if}
-				</div>
-			</form>
-		{/key}
+		<form class="form-shell" bind:this={form} onsubmit={submit} hidden={done}>
+			<Field name="name">
+				<FieldLabel>{p.fields.name}<span class="req">{p.required}</span></FieldLabel>
+				<Input type="text" autocomplete="name" required />
+				<FieldError match="valueMissing">{p.errors.name}</FieldError>
+			</Field>
+			<Field name="company">
+				<FieldLabel>{p.fields.company}<span class="opt">{p.optional}</span></FieldLabel>
+				<Input type="text" autocomplete="organization" />
+			</Field>
+			<Field name="email">
+				<FieldLabel>{p.fields.email}<span class="req">{p.required}</span></FieldLabel>
+				<Input type="email" autocomplete="email" required />
+				<FieldError match="valueMissing">{p.errors.email}</FieldError>
+				<FieldError match="typeMismatch">{p.errors.email}</FieldError>
+			</Field>
+			<Field name="topic">
+				<FieldLabel>{p.fields.topic}<span class="req">{p.required}</span></FieldLabel>
+				<Select required placeholder={p.select} items={p.topics}>
+					<SelectTrigger>
+						<SelectValue />
+					</SelectTrigger>
+					<SelectContent>
+						{#each p.topics as topic (topic.value)}
+							<SelectItem value={topic.value}>{topic.label}</SelectItem>
+						{/each}
+					</SelectContent>
+				</Select>
+				<FieldError match="valueMissing">{p.errors.topic}</FieldError>
+			</Field>
+			<Field name="message">
+				<FieldLabel>{p.fields.message}<span class="req">{p.required}</span></FieldLabel>
+				<Textarea required />
+				<FieldError match="valueMissing">{p.errors.message}</FieldError>
+			</Field>
+			<Field name="consent" class="consent-field">
+				<Checkbox required>
+					<CheckboxIndicator aria-hidden="true" />
+				</Checkbox>
+				<FieldLabel>
+					<strong>
+						{consentBefore}<a
+							href={resolve(localizeHref('/privacy'))}
+							target="_blank"
+							rel="noopener"
+						>
+							{p.consentLink}
+						</a>{consentAfter}
+					</strong><span class="req">{p.required}</span>
+				</FieldLabel>
+				<FieldError match="valueMissing">{p.errors.consent}</FieldError>
+			</Field>
+			<input
+				class="hp"
+				type="text"
+				name="website"
+				tabindex="-1"
+				autocomplete="off"
+				aria-hidden="true"
+			/>
+			<div class="form-actions">
+				<Button type="submit" class="pill" data-variant="solid" disabled={sending}>
+					{sending ? p.sending : p.submit}
+				</Button>
+				{#if failed}
+					<p class="send-error" role="alert">{p.sendError}</p>
+				{/if}
+			</div>
+		</form>
 
 		<div class="done-box" hidden={!done} tabindex="-1" role="status">
 			<div class="check-ring" aria-hidden="true">
@@ -172,7 +164,7 @@
 			</div>
 			<h2>{p.doneTitle}</h2>
 			<p>{p.doneText}</p>
-			<Button class="pill" onclick={back}>{p.back}</Button>
+			<LinkButton href={resolve(localizeHref('/'))}>{p.back}</LinkButton>
 		</div>
 	</div>
 </main>
