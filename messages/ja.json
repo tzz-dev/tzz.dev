@@ -43,5 +43,6 @@
 	"blog_profile_link": "プロフィールを見る",
 	"blog_latest": "最新記事",
 	"blog_count": "{count}本",
-	"blog_by_year": "{year}年"
+	"blog_by_year": "{year}年",
+	"blog_rss_copied": "RSSのURLをコピーしました"
 }

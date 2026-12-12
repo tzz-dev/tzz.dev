@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import type { PageProps } from './$types';
 	import { resolve } from '$app/paths';
 	import { m } from '#lib/paraglide/messages.js';
@@ -24,6 +25,26 @@
 			posts: rest.filter((p) => p.date.startsWith(year))
 		}));
 	});
+
+	// The button copies the feed address for a reader app; if copying is not possible the link
+	// works as a plain link and opens the feed.
+	const rssHref = $derived(resolve(localizeHref('/rss.xml')));
+	let rssCopied = $state(false);
+	let rssTimer: ReturnType<typeof setTimeout> | undefined;
+
+	async function copyRss(event: MouseEvent) {
+		event.preventDefault();
+		try {
+			await navigator.clipboard.writeText(new URL(rssHref, location.origin).href);
+			rssCopied = true;
+			clearTimeout(rssTimer);
+			rssTimer = setTimeout(() => (rssCopied = false), 2000);
+		} catch {
+			location.href = rssHref;
+		}
+	}
+
+	onDestroy(() => clearTimeout(rssTimer));
 
 	const heading = 'text-xs font-semibold tracking-wide text-(--ink-2) uppercase';
 </script>
@@ -55,12 +76,14 @@
 	<div class="flex flex-wrap items-end justify-between gap-4">
 		<h1 class="page-title !mt-0">{m.nav_blog()}</h1>
 		<a
-			href={resolve(localizeHref('/rss.xml'))}
+			href={rssHref}
 			data-sveltekit-reload
+			onclick={copyRss}
 			class="border border-(--line-strong) bg-(--bg-elev) px-4 py-2 text-sm font-bold no-underline hover:border-(--accent) hover:text-(--accent-deep)"
 		>
-			{m.blog_rss()}
+			{rssCopied ? m.blog_rss_copied() : m.blog_rss()}
 		</a>
+		<span class="sr-only" role="status">{rssCopied ? m.blog_rss_copied() : ''}</span>
 	</div>
 
 	<div class="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_280px]">

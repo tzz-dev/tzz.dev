@@ -43,5 +43,6 @@
 	"blog_profile_link": "View profile",
 	"blog_latest": "Latest",
 	"blog_count": "{count}",
-	"blog_by_year": "{year}"
+	"blog_by_year": "{year}",
+	"blog_rss_copied": "Feed URL copied"
 }

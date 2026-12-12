@@ -43,5 +43,6 @@
 	"blog_profile_link": "查看简介",
 	"blog_latest": "最新文章",
 	"blog_count": "{count} 篇",
-	"blog_by_year": "{year} 年"
+	"blog_by_year": "{year} 年",
+	"blog_rss_copied": "已复制订阅地址"
 }
