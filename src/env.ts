@@ -7,6 +7,11 @@ const optional = (value: string | undefined) => value || undefined;
 export const variables = defineEnvVars({
 	RESEND_API_KEY: { schema: optional, description: 'Resend API key used to send contact mail' },
 	CONTACT_TO: { schema: optional, description: 'Address that receives contact messages' },
+	SUPABASE_URL: { schema: optional, description: 'Supabase project URL' },
+	SUPABASE_SERVICE_ROLE_KEY: {
+		schema: optional,
+		description: 'Supabase service role key (server only; bypasses row level security)'
+	},
 	CONTACT_FROM: {
 		schema: optional,
 		description:

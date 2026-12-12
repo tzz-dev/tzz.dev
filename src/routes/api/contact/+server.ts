@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import { dev } from '$app/env';
 import { CONTACT_FROM, CONTACT_TO, RESEND_API_KEY } from '$app/env/private';
 import { contentFor } from '#lib/content.ts';
+import { supabase } from '#lib/server/supabase.ts';
 import type { RequestHandler } from './$types';
 
 // The contact form posts here. Everything else on the site is prerendered; this is the one
@@ -63,6 +64,18 @@ export const POST: RequestHandler = async ({ request, url }) => {
 		message
 	].join('\n');
 
+	// Keep the message first, so it is not lost if the mail fails.
+	let id: string | undefined;
+	if (supabase) {
+		const { data, error } = await supabase
+			.from('contact_messages')
+			.insert({ name, company: company || null, email, topic: topic.label, message })
+			.select('id')
+			.single<{ id: string }>();
+		if (error) console.error('[contact] saving failed', error.message);
+		else id = data.id;
+	}
+
 	if (!RESEND_API_KEY || !CONTACT_TO || !CONTACT_FROM) {
 		if (dev) {
 			// Without the settings, local development just prints what would have been sent.
@@ -70,7 +83,8 @@ export const POST: RequestHandler = async ({ request, url }) => {
 			return json({ ok: true });
 		}
 		console.error('[contact] RESEND_API_KEY, CONTACT_TO or CONTACT_FROM is not set');
-		return json({ error: 'unavailable' }, { status: 503 });
+		// Saved messages can still be read in the database, so the sender is not turned away.
+		return id ? json({ ok: true }) : json({ error: 'unavailable' }, { status: 503 });
 	}
 
 	const response = await fetch(RESEND_URL, {
@@ -87,7 +101,8 @@ export const POST: RequestHandler = async ({ request, url }) => {
 
 	if (!response?.ok) {
 		console.error('[contact] sending failed', response?.status, await response?.text());
-		return json({ error: 'failed' }, { status: 502 });
+		return id ? json({ ok: true }) : json({ error: 'failed' }, { status: 502 });
 	}
+	if (id) await supabase?.from('contact_messages').update({ mail_sent: true }).eq('id', id);
 	return json({ ok: true });
 };
